@@ -51,7 +51,7 @@ local function chargerLogoTRouge()
     return false
 end
 task.spawn(function()
-    local ok, pret = pcall(chargerLogoTRouge)
+    local ok, pret = false, false -- logo texte NOVA
     if not ok or not pret then return end
     LOGO_T_READY = true
     for i = #LOGO_T_TEXTES, 1, -1 do
@@ -114,7 +114,7 @@ local function lancerTache(fonction, ...)
             fonction(table.unpack(args, 1, args.n))
         end, debug.traceback)
         if not ok then
-            warn("[Les Ténèbres] Tâche interrompue : " .. tostring(erreur))
+            warn("[NOVA] Tâche interrompue : " .. tostring(erreur))
         end
     end)
 end
@@ -132,7 +132,7 @@ local function terminerChargement()
     for i = 1, #restaurationsEnAttente do
         local ok, erreur = pcall(restaurationsEnAttente[i])
         if not ok then
-            warn("[Les Ténèbres] Restauration ignorée : " .. tostring(erreur))
+            warn("[NOVA] Restauration ignorée : " .. tostring(erreur))
         end
     end
     table.clear(restaurationsEnAttente)
@@ -253,7 +253,7 @@ pcall(function()
             if type(donnees.parties) == "table" then
                 for _, v in ipairs(donnees.parties) do
                     if type(v) == "number" and #statsMM2.parties < 12 then
-                        table.insert(statsMM2.parties, math.max(0, math.floor(v)))
+                        table.insert(statsMM2.parties, math.clamp(math.floor(v), 0, 50))
                     end
                 end
             end
@@ -1152,7 +1152,7 @@ flyControl.activerFly = function(etat, silencieux)
     if flyControl.synchroniserFly then flyControl.synchroniserFly(flyOn) end
     if notifierInterface and not silencieux then
         notifierInterface(flyOn and "Fly activé" or "Fly désactivé",
-            flyOn and Color3.fromRGB(255, 20, 50) or Color3.fromRGB(57, 52, 76),
+            flyOn and Color3.fromRGB(77, 227, 255) or Color3.fromRGB(57, 52, 76),
             "fly_" .. tostring(os.clock()))
     end
 end
@@ -1175,7 +1175,7 @@ flyControl.activerNoclip = function(etat, silencieux)
     if flyControl.synchroniserNoclip then flyControl.synchroniserNoclip(noclipOn) end
     if notifierInterface and not silencieux then
         notifierInterface(noclipOn and "Noclip activé" or "Noclip désactivé",
-            noclipOn and Color3.fromRGB(255, 20, 50) or Color3.fromRGB(57, 52, 76),
+            noclipOn and Color3.fromRGB(77, 227, 255) or Color3.fromRGB(57, 52, 76),
             "noclip_" .. tostring(os.clock()))
     end
 end
@@ -1213,19 +1213,19 @@ local COL = {
 	COULEUR_HEROS = Color3.fromRGB(255, 255, 0),
 	COULEUR_INNOCENT = Color3.fromRGB(60, 230, 110),
 	COULEUR_ARME = Color3.fromRGB(255, 240, 120),
-	VIOLET = Color3.fromRGB(200, 38, 60),
-	ORCHIDEE = Color3.fromRGB(255, 70, 90),
-	VERT = Color3.fromRGB(255, 20, 50),
-	ROUGE = Color3.fromRGB(220, 39, 61),
-    ORANGE = Color3.fromRGB(255, 255, 255),
-	FOND = Color3.fromRGB(4, 4, 4),
-	LATERAL = Color3.fromRGB(8, 8, 8),
-	CARTE = Color3.fromRGB(16, 16, 16),
-	CARTE_CLAIRE = Color3.fromRGB(30, 30, 30),
-	BORDURE = Color3.fromRGB(72, 36, 42),
-	GRIS = Color3.fromRGB(52, 52, 52),
-	TEXTE = Color3.fromRGB(255, 255, 255),
-	MUET = Color3.fromRGB(170, 170, 170),
+	VIOLET = Color3.fromRGB(16, 132, 190),
+	ORCHIDEE = Color3.fromRGB(77, 227, 255),
+	VERT = Color3.fromRGB(70, 225, 185),
+	ROUGE = Color3.fromRGB(22, 140, 200),
+    ORANGE = Color3.fromRGB(232, 241, 255),
+	FOND = Color3.fromRGB(11, 16, 32),
+	LATERAL = Color3.fromRGB(20, 27, 49),
+	CARTE = Color3.fromRGB(20, 27, 49),
+	CARTE_CLAIRE = Color3.fromRGB(32, 42, 72),
+	BORDURE = Color3.fromRGB(48, 66, 108),
+	GRIS = Color3.fromRGB(38, 48, 79),
+	TEXTE = Color3.fromRGB(232, 241, 255),
+	MUET = Color3.fromRGB(132, 148, 184),
 	BLANC = Color3.new(1, 1, 1),
 }
 local NOMS_ROLES = { murder = "Murder", sherif = "Sheriff", heros = "Héros", innocent = "Innocent" }
@@ -1262,7 +1262,7 @@ local function enregistrerFinManche(roleGagnant)
 	local murderNom = suiviManche.murderNom
 	local piecesPartie = statsMM2.piecesPartie
 	if participe then
-		table.insert(statsMM2.parties, piecesPartie)
+		table.insert(statsMM2.parties, math.min(piecesPartie, 50))
 		while #statsMM2.parties > 12 do table.remove(statsMM2.parties, 1) end
 	end
 	statsMM2.piecesPartie = 0
@@ -1612,7 +1612,7 @@ do
 						end
 						if not fonction and not avertit then
 							avertit = true
-							warn("[Les Ténèbres] GetPlayerData introuvable : lecture active des rôles indisponible")
+							warn("[NOVA] GetPlayerData introuvable : lecture active des rôles indisponible")
 						end
 					end
 				end
@@ -2765,25 +2765,25 @@ connecter(poigneeRedimensionnement.MouseEnter, function() poigneeRedimensionneme
 connecter(poigneeRedimensionnement.MouseLeave, function() poigneeRedimensionnement.TextColor3 = COL.ORCHIDEE end)
 do
 local contourFenetre = creer("UIStroke", {
-	Thickness = 1, Color = Color3.fromRGB(220, 38, 55), Transparency = 0.1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+	Thickness = 1, Color = Color3.fromRGB(77, 227, 255), Transparency = 0.1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 }, cadre)
 cadre.GroupTransparency = (100 - opaciteFenetre) / 100
 local voile = creer("Frame", {
 	Size = UDim2.fromScale(1, 1),
-	BackgroundColor3 = Color3.fromRGB(4, 4, 4),
+	BackgroundColor3 = Color3.fromRGB(3, 4, 8),
 	BorderSizePixel = 0,
 }, cadre)
 local fondEntete = creer("Frame", {
     Name = "FondEntete",
     Size = UDim2.new(1, 0, 0, HAUT_ENTETE),
-    BackgroundColor3 = Color3.fromRGB(10, 10, 10),
+    BackgroundColor3 = Color3.fromRGB(8, 11, 21),
     BorderSizePixel = 0,
 }, cadre)
 creer("Frame", {
     Name = "RailEntete",
     Size = UDim2.fromOffset(3, HAUT_ENTETE - 24),
     Position = UDim2.fromOffset(0, 12),
-    BackgroundColor3 = Color3.fromRGB(255, 20, 50),
+    BackgroundColor3 = Color3.fromRGB(77, 227, 255),
     BorderSizePixel = 0,
 }, fondEntete)
 end
@@ -2813,10 +2813,10 @@ icone.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 icone.BackgroundTransparency = 0
 local texteIcone = texte(icone, {
     Size = UDim2.fromScale(1, 1),
-    Text = "T",
+    Text = "N",
     Font = Enum.Font.GothamBlack,
     TextSize = 30,
-    TextColor3 = Color3.fromRGB(200, 30, 52),
+    TextColor3 = Color3.fromRGB(77, 227, 255),
     TextXAlignment = Enum.TextXAlignment.Center,
     TextYAlignment = Enum.TextYAlignment.Center,
     TextStrokeTransparency = 1,
@@ -2859,22 +2859,22 @@ end
 figerTexte(texte(entete, {
     Size = UDim2.fromOffset(200, 24),
     Position = UDim2.fromOffset(66, 10),
-    Text = "LES TÉNÈBRES",
+    Text = "NOVA",
     Font = Enum.Font.GothamBlack,
     TextSize = 21,
     TextColor3 = Color3.fromRGB(255, 255, 255),
-    TextStrokeColor3 = Color3.fromRGB(120, 24, 43),
+    TextStrokeColor3 = Color3.fromRGB(40, 62, 104),
     TextStrokeTransparency = 0.78,
     TextXAlignment = Enum.TextXAlignment.Center,
     TextYAlignment = Enum.TextYAlignment.Center,
-}), "LES TÉNÈBRES")
+}), "NOVA")
 figerTexte(texte(entete, {
     Size = UDim2.fromOffset(200, 16),
     Position = UDim2.fromOffset(66, 34),
     Text = "MURDER MYSTERY 2",
     Font = Enum.Font.GothamBold,
     TextSize = 11,
-    TextColor3 = Color3.fromRGB(255, 45, 70),
+    TextColor3 = Color3.fromRGB(77, 227, 255),
     TextXAlignment = Enum.TextXAlignment.Center,
     TextYAlignment = Enum.TextYAlignment.Center,
 }), "MURDER MYSTERY 2")
@@ -2883,7 +2883,7 @@ local accentTitre = creer("Frame", {
     Name = "AccentTitre",
     Size = UDim2.fromOffset(42, 2),
     Position = UDim2.fromOffset(145, 53),
-    BackgroundColor3 = Color3.fromRGB(255, 30, 60),
+    BackgroundColor3 = Color3.fromRGB(77, 227, 255),
     BackgroundTransparency = 0,
     BorderSizePixel = 0,
 }, entete)
@@ -2891,20 +2891,20 @@ local version = creer("Frame", {
     Name = "BadgeVersion",
     Size = UDim2.fromOffset(108, 26),
     Position = UDim2.fromOffset(269, 19),
-    BackgroundColor3 = Color3.fromRGB(20, 20, 20),
+    BackgroundColor3 = Color3.fromRGB(16, 23, 42),
     BorderSizePixel = 0,
 }, entete)
 coins(version, 7)
 creer("UIStroke", {
     Thickness = 1,
-    Color = Color3.fromRGB(170, 45, 60),
+    Color = Color3.fromRGB(30, 96, 150),
     Transparency = 0.16,
     ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 }, version)
 texte(version, {
     Size = UDim2.fromScale(1, 1),
-    Text = "VERSION 1.3",
-    TextColor3 = Color3.fromRGB(255, 45, 70),
+    Text = "VERSION 2.0",
+    TextColor3 = Color3.fromRGB(77, 227, 255),
     Font = Enum.Font.GothamBold,
     TextSize = 11,
     TextXAlignment = Enum.TextXAlignment.Center,
@@ -2913,7 +2913,7 @@ local boutonReduire = creer("TextButton", {
     Name = "BoutonReduire",
     Size = UDim2.fromOffset(38, 38),
     Position = UDim2.new(1, -58, 0, 13),
-    BackgroundColor3 = Color3.fromRGB(24, 24, 24),
+    BackgroundColor3 = Color3.fromRGB(19, 27, 50),
     BorderSizePixel = 0,
     Text = "–",
     TextColor3 = Color3.fromRGB(255, 255, 255),
@@ -2925,16 +2925,16 @@ local boutonReduire = creer("TextButton", {
 coins(boutonReduire, 12)
 creer("UIStroke", {
     Thickness = 1,
-    Color = Color3.fromRGB(150, 30, 45),
+    Color = Color3.fromRGB(30, 96, 150),
     Transparency = 0.35,
     ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 }, boutonReduire)
 connecter(boutonReduire.MouseEnter, function()
-    boutonReduire.BackgroundColor3 = Color3.fromRGB(150, 20, 35)
+    boutonReduire.BackgroundColor3 = Color3.fromRGB(30, 96, 150)
     boutonReduire.TextColor3 = Color3.fromRGB(255, 255, 255)
 end)
 connecter(boutonReduire.MouseLeave, function()
-    boutonReduire.BackgroundColor3 = Color3.fromRGB(24, 24, 24)
+    boutonReduire.BackgroundColor3 = Color3.fromRGB(19, 27, 50)
     boutonReduire.TextColor3 = Color3.fromRGB(255, 255, 255)
 end)
 connecter(boutonReduire.Activated, function()
@@ -2942,7 +2942,7 @@ connecter(boutonReduire.Activated, function()
 end)
 local ligneEntete = creer("Frame", {
 	Size = UDim2.new(1, 0, 0, 1), Position = UDim2.fromOffset(0, HAUT_ENTETE),
-	BackgroundColor3 = Color3.fromRGB(220, 38, 55), BorderSizePixel = 0,
+	BackgroundColor3 = Color3.fromRGB(77, 227, 255), BorderSizePixel = 0,
 }, cadre)
 end
 do
@@ -2958,7 +2958,7 @@ local boiteCompteur = creer("Frame", {
     Name = "CompteurUtilisateurs",
     Size = UDim2.fromOffset(largeurBoite, hauteurBoite),
     Position = UDim2.new(1, -58 - 12 - largeurBoite, 0, 8),
-    BackgroundColor3 = Color3.fromRGB(11, 11, 14),
+    BackgroundColor3 = Color3.fromRGB(11, 16, 29),
     BackgroundTransparency = 0.08,
     BorderSizePixel = 0,
     ZIndex = 4,
@@ -2967,23 +2967,23 @@ boiteCompteur.ClipsDescendants = true
 coins(boiteCompteur, 13)
 creer("UIStroke", {
     Thickness = 1,
-    Color = Color3.fromRGB(112, 39, 49),
+    Color = Color3.fromRGB(40, 62, 104),
     Transparency = 0.28,
     ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 }, boiteCompteur)
 creer("UIGradient", {
     Rotation = 18,
     Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(31, 17, 21)),
-        ColorSequenceKeypoint.new(0.48, Color3.fromRGB(16, 14, 17)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(9, 10, 13)),
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(20, 30, 54)),
+        ColorSequenceKeypoint.new(0.48, Color3.fromRGB(13, 19, 35)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(10, 14, 27)),
     }),
 }, boiteCompteur)
 creer("Frame", {
     Name = "RefletCompteur",
     Size = UDim2.new(1, -28, 0, 1),
     Position = UDim2.fromOffset(14, 1),
-    BackgroundColor3 = Color3.fromRGB(190, 92, 103),
+    BackgroundColor3 = Color3.fromRGB(150, 235, 255),
     BackgroundTransparency = 0.72,
     BorderSizePixel = 0,
     ZIndex = 5,
@@ -3016,7 +3016,7 @@ creer("Frame", {
     Name = "SeparateurCompteur",
     Size = UDim2.fromOffset(1, 30),
     Position = UDim2.fromOffset(85, 7),
-    BackgroundColor3 = Color3.fromRGB(104, 66, 73),
+    BackgroundColor3 = Color3.fromRGB(40, 62, 104),
     BackgroundTransparency = 0.32,
     BorderSizePixel = 0,
     ZIndex = 6,
@@ -3194,30 +3194,20 @@ lancerTache(function()
 end)
 end
 local lateral = creer("Frame", {
-	Size = UDim2.new(0, LARGEUR_LATERAL, 1, -HAUT_ENTETE - 1), Position = UDim2.fromOffset(0, HAUT_ENTETE + 1),
-	BackgroundColor3 = COL.LATERAL, BackgroundTransparency = 0.25, BorderSizePixel = 0,
+	Size = UDim2.new(1, -24, 0, 48), Position = UDim2.new(0, 12, 1, -58),
+	BackgroundColor3 = COL.LATERAL, BorderSizePixel = 0,
 }, cadre)
-local navigation = creer("ScrollingFrame", {
-	Name = "NavigationCategories", Size = UDim2.new(1, -2, 1, -110), Position = UDim2.fromOffset(0, 26),
-	BackgroundTransparency = 1, BorderSizePixel = 0, ClipsDescendants = true,
-	ScrollBarThickness = 5, ScrollBarImageColor3 = COL.ORCHIDEE, ScrollBarImageTransparency = 0.1,
-	ScrollingDirection = Enum.ScrollingDirection.Y, CanvasSize = UDim2.new(0, 0, 0, 0),
-	AutomaticCanvasSize = Enum.AutomaticSize.Y, VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar,
+coins(lateral, 14)
+local navigation = creer("Frame", {
+	Name = "NavigationCategories", Size = UDim2.new(1, -34, 1, -10), Position = UDim2.fromOffset(6, 5),
+	BackgroundTransparency = 1, BorderSizePixel = 0,
 }, lateral)
-creer("Frame", {
-	Size = UDim2.new(0, 1, 1, 0), Position = UDim2.new(1, -1, 0, 0),
-	BackgroundColor3 = Color3.fromRGB(60, 30, 34), BorderSizePixel = 0,
-}, lateral)
+creer("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, SortOrder = Enum.SortOrder.LayoutOrder }, navigation)
 local contenu = creer("Frame", {
-	Size = UDim2.new(1, -LARGEUR_LATERAL, 1, -HAUT_ENTETE - 1),
-	Position = UDim2.fromOffset(LARGEUR_LATERAL, HAUT_ENTETE + 1),
+	Size = UDim2.new(1, 0, 1, -HAUT_ENTETE - 67),
+	Position = UDim2.fromOffset(0, HAUT_ENTETE + 1),
 	BackgroundTransparency = 1, ClipsDescendants = true,
 }, cadre)
-texte(lateral, {
-    Size = UDim2.fromOffset(190, 16), Position = UDim2.fromOffset(18, 8),
-    Text = "ESPACE DE CONTRÔLE", TextColor3 = COL.MUET,
-    Font = Enum.Font.GothamBold, TextSize = 11,
-})
 pages = {}
 local onglets = {}
 local ordres = {}
@@ -3231,7 +3221,7 @@ local function creerPage(nom)
 		ScrollBarThickness = 3, ScrollBarImageColor3 = COL.VIOLET,
 		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, Visible = false,
 	}, contenu)
-	creer("UIListLayout", { Padding = UDim.new(0, 9), SortOrder = Enum.SortOrder.LayoutOrder }, p)
+	creer("UIListLayout", { Padding = UDim.new(0, 9), SortOrder = Enum.SortOrder.LayoutOrder, FillDirection = Enum.FillDirection.Horizontal, Wraps = true }, p)
 	creer("UIPadding", {
 		PaddingTop = UDim.new(0, 16), PaddingLeft = UDim.new(0, 18),
 		PaddingRight = UDim.new(0, 18), PaddingBottom = UDim.new(0, 16),
@@ -3254,14 +3244,14 @@ local function selectionner(nom)
 		local sel = (n == nom)
 		tw(o.bouton, {
             BackgroundTransparency = sel and 0 or 1,
-            BackgroundColor3 = sel and Color3.fromRGB(45, 14, 20) or Color3.fromRGB(20, 20, 20),
+            BackgroundColor3 = sel and Color3.fromRGB(20, 30, 54) or Color3.fromRGB(16, 23, 42),
             TextColor3 = sel and COL.BLANC or COL.MUET,
         }, 0.15)
 		tw(o.barre, { BackgroundTransparency = sel and 0 or 1 }, 0.15)
 		if o.contour then
 			tw(o.contour, {
 				Transparency = sel and 0.3 or 0.82,
-				Color = sel and Color3.fromRGB(220, 38, 55) or Color3.fromRGB(100, 36, 48),
+				Color = sel and Color3.fromRGB(77, 227, 255) or Color3.fromRGB(40, 62, 104),
 			}, 0.18)
 		end
 	end
@@ -3269,15 +3259,15 @@ end
 local function ajouterOnglet(nom, index, libelle)
 	libelle = libelle or nom
 	local b = creer("TextButton", {
-		Size = UDim2.new(1, -24, 0, 40), Position = UDim2.fromOffset(12, 8 + (index - 1) * 46),
-		BackgroundColor3 = Color3.fromRGB(20, 20, 20), BackgroundTransparency = 1, Text = "     " .. libelle,
-		TextColor3 = COL.MUET, Font = Enum.Font.GothamMedium, TextSize = 12,
-		TextXAlignment = Enum.TextXAlignment.Left, AutoButtonColor = false,
+		Size = UDim2.new(1 / 9, 0, 1, 0), LayoutOrder = index,
+		BackgroundColor3 = Color3.fromRGB(16, 23, 42), BackgroundTransparency = 1, Text = libelle,
+		TextColor3 = COL.MUET, Font = Enum.Font.GothamMedium, TextSize = 11,
+		TextTruncate = Enum.TextTruncate.AtEnd, AutoButtonColor = false,
 	}, navigation)
 	coins(b, 11)
-    local contourOnglet = creer("UIStroke", { Thickness = 1, Color = Color3.fromRGB(100, 36, 48), Transparency = 0.82, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
+    local contourOnglet = creer("UIStroke", { Thickness = 1, Color = Color3.fromRGB(40, 62, 104), Transparency = 0.82, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
 	local barre = creer("Frame", {
-		Size = UDim2.fromOffset(4, 28), Position = UDim2.fromOffset(7, 6), BackgroundColor3 = Color3.fromRGB(255, 20, 50),
+		Size = UDim2.new(0.5, 0, 0, 3), Position = UDim2.new(0.25, 0, 1, -4), BackgroundColor3 = Color3.fromRGB(77, 227, 255),
 		BackgroundTransparency = 1, BorderSizePixel = 0,
 	}, b)
 	pilule(barre)
@@ -3292,18 +3282,18 @@ local function ajouterOnglet(nom, index, libelle)
 		end
 	end)
 	connecter(b.Activated, function() selectionner(nom) end)
-	figerTexte(b, "     " .. libelle)
+	figerTexte(b, libelle)
 	onglets[nom] = { bouton = b, barre = barre, contour = contourOnglet }
 end
 do
 local profil = creer("Frame", {
-    Name = "ProfilUtilisateur",
+    Name = "ProfilUtilisateur", Visible = false,
     Size = UDim2.new(1, 0, 0, 76), Position = UDim2.new(0, 0, 1, -76),
     BackgroundTransparency = 1, ZIndex = 3,
 }, lateral)
 creer("Frame", {
     Size = UDim2.new(1, -28, 0, 1), Position = UDim2.fromOffset(14, 0),
-    BackgroundColor3 = Color3.fromRGB(60, 30, 34), BorderSizePixel = 0, ZIndex = 3,
+    BackgroundColor3 = Color3.fromRGB(40, 62, 104), BorderSizePixel = 0, ZIndex = 3,
 }, profil)
 local avatar = creer("ImageLabel", {
     Name = "AvatarProfil",
@@ -3389,29 +3379,29 @@ flyControl.textes = {
 }
 local function section(page, titre)
 	local l = texte(page, {
-		Size = UDim2.new(1, 0, 0, 22), Text = majuscules(titre), TextColor3 = COL.ORCHIDEE,
+		Size = UDim2.new(1, 0, 0, 28), Text = majuscules(titre), TextColor3 = COL.ORCHIDEE,
 		Font = Enum.Font.GothamBlack, TextSize = 11,
 	})
 	l.LayoutOrder = ordre(page)
 	creer("Frame", {
-		Name = "FiletSection", Size = UDim2.new(1, 0, 0, 1), Position = UDim2.fromOffset(0, 21),
-		BackgroundColor3 = Color3.fromRGB(44, 24, 28), BorderSizePixel = 0,
+		Name = "FiletSection", Size = UDim2.new(1, 0, 0, 1), Position = UDim2.fromOffset(0, 26),
+		BackgroundColor3 = Color3.fromRGB(20, 30, 54), BorderSizePixel = 0,
 	}, l)
 	creer("Frame", {
-		Name = "AccentSection", Size = UDim2.fromOffset(28, 2), Position = UDim2.fromOffset(0, 20),
-		BackgroundColor3 = Color3.fromRGB(255, 20, 50), BorderSizePixel = 0,
+		Name = "AccentSection", Size = UDim2.fromOffset(28, 2), Position = UDim2.fromOffset(0, 25),
+		BackgroundColor3 = Color3.fromRGB(77, 227, 255), BorderSizePixel = 0,
 	}, l)
 	return l
 end
 local function carte(page, hauteur)
 	local c = creer("Frame", {
-		Size = UDim2.new(1, 0, 0, hauteur), BackgroundColor3 = Color3.fromRGB(16, 16, 16), BorderSizePixel = 0,
+		Size = UDim2.new(1, 0, 0, hauteur), BackgroundColor3 = Color3.fromRGB(12, 18, 33), BorderSizePixel = 0,
 		LayoutOrder = ordre(page), ClipsDescendants = false,
 	}, page)
 	coins(c, 16)
-	c.BackgroundColor3 = Color3.fromRGB(16, 16, 16)
-	creer("UIStroke", { Thickness = 1, Color = Color3.fromRGB(80, 38, 44), Transparency = 0.3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, c)
-	creer("Frame", { Name = "AccentCarte", Size = UDim2.new(0, 3, 1, -30), Position = UDim2.fromOffset(0, 15), BackgroundColor3 = COL.ROUGE, BorderSizePixel = 0 }, c)
+	c.BackgroundColor3 = Color3.fromRGB(12, 18, 33)
+	creer("UIStroke", { Thickness = 1, Color = Color3.fromRGB(40, 62, 104), Transparency = 0.3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, c)
+	creer("Frame", { Name = "AccentCarte", Visible = false, Size = UDim2.new(0, 3, 1, -30), Position = UDim2.fromOffset(0, 15), BackgroundColor3 = COL.ROUGE, BorderSizePixel = 0 }, c)
 	return c
 end
 local function creerInterrupteurDans(c, x, y, defaut, rappel)
@@ -3431,9 +3421,9 @@ local function creerInterrupteurDans(c, x, y, defaut, rappel)
 	}, piste)
 	local accentCarte = c:FindFirstChild("AccentCarte")
 	local function afficher()
-		tw(piste, { BackgroundColor3 = etat and COL.ROUGE or Color3.fromRGB(46, 46, 50) }, 0.18)
+		tw(piste, { BackgroundColor3 = etat and COL.ROUGE or Color3.fromRGB(40, 57, 105) }, 0.18)
 		tw(contourPiste, {
-			Color = etat and Color3.fromRGB(255, 90, 110) or Color3.fromRGB(90, 90, 96),
+			Color = etat and Color3.fromRGB(150, 235, 255) or Color3.fromRGB(90, 90, 96),
 			Transparency = etat and 0.25 or 0.5,
 		}, 0.18)
 		tw(rond, {
@@ -3441,7 +3431,7 @@ local function creerInterrupteurDans(c, x, y, defaut, rappel)
 			BackgroundColor3 = etat and COL.BLANC or Color3.fromRGB(190, 190, 195),
 		}, 0.22, Enum.EasingStyle.Back)
 		if accentCarte then
-			tw(accentCarte, { BackgroundColor3 = etat and Color3.fromRGB(255, 30, 60) or Color3.fromRGB(62, 46, 50) }, 0.18)
+			tw(accentCarte, { BackgroundColor3 = etat and Color3.fromRGB(77, 227, 255) or Color3.fromRGB(40, 62, 104) }, 0.18)
 		end
 	end
 	connecter(piste.Activated, function()
@@ -3463,13 +3453,14 @@ end
 local function interrupteur(page, nom, description, defaut, rappel)
     local cle = cleConfigControle(page, nom, "toggle")
     defaut = valeurConfig(cle, defaut)
-    local c = carte(page, 68)
+    local c = carte(page, 80)
+    c.Size = UDim2.new(0.5, -5, 0, 80)
 	texte(c, {
 		Size = UDim2.new(1, -112, 0, 18), Position = UDim2.fromOffset(22, 11),
 		Text = nom, Font = Enum.Font.GothamBold, TextSize = 12,
 	})
 	texte(c, {
-		Size = UDim2.new(1, -112, 0, 16), Position = UDim2.fromOffset(22, 31),
+		Size = UDim2.new(1, -112, 0, 32), Position = UDim2.fromOffset(22, 31),
 		Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 10, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd,
 	})
     local inter = creerInterrupteurDans(c, -62, 22, defaut, function(v)
@@ -3497,12 +3488,13 @@ local function optionCurseur(page, nom, description, minimum, maximum, defaut, s
     if type(valeurChargee) == "number" then defaut = bornerValeurCurseur(valeurChargee, minimum, maximum) end
     defaut = bornerValeurCurseur(defaut, minimum, maximum)
     local c = carte(page, 104)
+    c.Size = UDim2.new(0.5, -5, 0, 104)
     texte(c, {
         Size = UDim2.new(1, -112, 0, 18), Position = UDim2.fromOffset(22, 11),
         Text = nom, Font = Enum.Font.GothamBold, TextSize = 12,
     })
     texte(c, {
-        Size = UDim2.new(1, -112, 0, 16), Position = UDim2.fromOffset(22, 31),
+        Size = UDim2.new(1, -112, 0, 32), Position = UDim2.fromOffset(22, 31),
         Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 10, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd,
     })
     local inter = nil
@@ -3526,7 +3518,7 @@ local function optionCurseur(page, nom, description, minimum, maximum, defaut, s
         BackgroundColor3 = COL.GRIS, BorderSizePixel = 0,
     }, c)
     pilule(piste)
-    local rempli = creer("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.fromRGB(255, 20, 50), BorderSizePixel = 0 }, piste)
+    local rempli = creer("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.fromRGB(77, 227, 255), BorderSizePixel = 0 }, piste)
     pilule(rempli)
     local rond = creer("Frame", {
         Size = UDim2.fromOffset(12, 12), AnchorPoint = Vector2.new(0.5, 0.5),
@@ -3534,7 +3526,7 @@ local function optionCurseur(page, nom, description, minimum, maximum, defaut, s
         BorderSizePixel = 0, ZIndex = 2,
     }, piste)
     pilule(rond)
-    creer("UIStroke", { Thickness = 1.5, Color = Color3.fromRGB(255, 20, 50), ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, rond)
+    creer("UIStroke", { Thickness = 1.5, Color = Color3.fromRGB(77, 227, 255), ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, rond)
     local puce = creer("Frame", {
         Size = UDim2.fromOffset(64, 24), Position = UDim2.new(1, -80, 0, 67),
         BackgroundColor3 = COL.CARTE_CLAIRE, BorderSizePixel = 0,
@@ -3621,13 +3613,14 @@ local function optionCurseur(page, nom, description, minimum, maximum, defaut, s
 end
 local captureEnCours = false
 local function carteTouche(page, nom, description, lire, ecrire, cleConfig, effacable)
-	local c = carte(page, 68)
+	local c = carte(page, 80)
+    c.Size = UDim2.new(0.5, -5, 0, 80)
 	texte(c, {
 		Size = UDim2.new(1, -140, 0, 18), Position = UDim2.fromOffset(22, 11),
 		Text = nom, Font = Enum.Font.GothamBold, TextSize = 12,
 	})
 	texte(c, {
-		Size = UDim2.new(1, -140, 0, 16), Position = UDim2.fromOffset(22, 31),
+		Size = UDim2.new(1, -140, 0, 32), Position = UDim2.fromOffset(22, 31),
 		Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 10, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd,
 	})
 	local b = creer("TextButton", {
@@ -3675,13 +3668,14 @@ local function carteTouche(page, nom, description, lire, ecrire, cleConfig, effa
 	end)
 end
 local function carteBouton(page, nom, description, libelle, couleur, action)
-	local c = carte(page, 68)
+	local c = carte(page, 80)
+    c.Size = UDim2.new(0.5, -5, 0, 80)
 	texte(c, {
 		Size = UDim2.new(1, -140, 0, 18), Position = UDim2.fromOffset(22, 11),
 		Text = nom, Font = Enum.Font.GothamBold, TextSize = 12,
 	})
 	texte(c, {
-		Size = UDim2.new(1, -140, 0, 16), Position = UDim2.fromOffset(22, 31),
+		Size = UDim2.new(1, -140, 0, 32), Position = UDim2.fromOffset(22, 31),
 		Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 10, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd,
 	})
 	local b = creer("TextButton", {
@@ -3703,7 +3697,7 @@ calculerEchelleEcran()
 local barreG = creer("CanvasGroup", {
     Name = "SurfaceBarreReduite",
     Size = UDim2.fromScale(1, 1),
-    BackgroundColor3 = Color3.fromRGB(7, 8, 11),
+    BackgroundColor3 = Color3.fromRGB(8, 12, 23),
     BackgroundTransparency = 0,
     BorderSizePixel = 0,
     GroupTransparency = 1,
@@ -3711,7 +3705,7 @@ local barreG = creer("CanvasGroup", {
 coins(barreG, 21)
 creer("UIStroke", {
     Thickness = 1,
-    Color = Color3.fromRGB(48, 50, 57),
+    Color = Color3.fromRGB(45, 65, 119),
     Transparency = 0.08,
     ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 }, barreG)
@@ -3740,10 +3734,10 @@ creer("UIStroke", {
 }, iconeB)
 local texteIconeB = texte(iconeB, {
     Size = UDim2.fromScale(1, 1),
-    Text = "T",
+    Text = "N",
     Font = Enum.Font.GothamBlack,
     TextSize = 23,
-    TextColor3 = Color3.fromRGB(200, 30, 52),
+    TextColor3 = Color3.fromRGB(77, 227, 255),
     TextXAlignment = Enum.TextXAlignment.Center,
     TextYAlignment = Enum.TextYAlignment.Center,
     TextStrokeTransparency = 1,
@@ -3774,13 +3768,13 @@ figerTexte(texte(barreG, {
     Name = "TitreBarreReduite",
     Size = UDim2.fromOffset(91, 13),
     Position = UDim2.fromOffset(55, 7),
-    Text = "LES TÉNÈBRES",
+    Text = "NOVA",
     Font = Enum.Font.GothamBlack,
     TextSize = 9,
     TextColor3 = Color3.fromRGB(255, 255, 255),
     TextXAlignment = Enum.TextXAlignment.Left,
     TextYAlignment = Enum.TextYAlignment.Center,
-}), "LES TÉNÈBRES")
+}), "NOVA")
 figerTexte(texte(barreG, {
     Name = "SousTitreBarreReduite",
     Size = UDim2.fromOffset(48, 10),
@@ -3799,17 +3793,17 @@ figerTexte(texte(barreG, {
     Text = "OUVRIR",
     Font = Enum.Font.GothamBold,
     TextSize = 6,
-    TextColor3 = Color3.fromRGB(220, 55, 70),
+    TextColor3 = Color3.fromRGB(77, 227, 255),
     TextXAlignment = Enum.TextXAlignment.Left,
     TextYAlignment = Enum.TextYAlignment.Center,
 }), "OUVRIR")
 local majPuces
 do
-local COULEUR_FOND_OFF = Color3.fromRGB(14, 15, 19)
+local COULEUR_FOND_OFF = Color3.fromRGB(15, 21, 39)
 local COULEUR_FOND_ON = Color3.fromRGB(10, 44, 24)
 local COULEUR_TEXTE_OFF = Color3.fromRGB(120, 123, 132)
 local COULEUR_TEXTE_ON = Color3.fromRGB(60, 240, 120)
-local COULEUR_LISERE_OFF = Color3.fromRGB(52, 54, 61)
+local COULEUR_LISERE_OFF = Color3.fromRGB(48, 70, 128)
 local COULEUR_LISERE_ON = Color3.fromRGB(45, 235, 105)
 local function creerIndicateur(x, nom)
     local rectangle = creer("Frame", {
@@ -3867,12 +3861,12 @@ do
 	local contourBarre = barreG:FindFirstChildOfClass("UIStroke")
 	local texteOuvrir = barreG:FindFirstChild("SousTitreOuvrirBarreReduite")
 	connecter(barreHit.MouseEnter, function()
-		if contourBarre then tw(contourBarre, { Color = Color3.fromRGB(226, 48, 72), Transparency = 0 }, 0.18) end
+		if contourBarre then tw(contourBarre, { Color = Color3.fromRGB(77, 227, 255), Transparency = 0 }, 0.18) end
 		if texteOuvrir then tw(texteOuvrir, { TextColor3 = Color3.fromRGB(255, 255, 255) }, 0.18) end
 	end)
 	connecter(barreHit.MouseLeave, function()
-		if contourBarre then tw(contourBarre, { Color = Color3.fromRGB(48, 50, 57), Transparency = 0.08 }, 0.25) end
-		if texteOuvrir then tw(texteOuvrir, { TextColor3 = Color3.fromRGB(220, 55, 70) }, 0.25) end
+		if contourBarre then tw(contourBarre, { Color = Color3.fromRGB(45, 65, 119), Transparency = 0.08 }, 0.25) end
+		if texteOuvrir then tw(texteOuvrir, { TextColor3 = Color3.fromRGB(77, 227, 255) }, 0.25) end
 	end)
 end
 local fpsLabel = texte(gui, {
@@ -4119,19 +4113,26 @@ end)
 end
 do
     local ORDRE_ONGLETS = {
-        { cle = "Auto Farm", libelle = "Récolte de pièces" },
-        { cle = "Visuel", libelle = "Vision et repérage" },
-        { cle = "Déplacement", libelle = "Mouvements" },
-        { cle = "Combat", libelle = "Combat et défense" },
-        { cle = "Joueurs", libelle = "Les joueurs" },
-        { cle = "Avatar", libelle = "Mon avatar" },
-        { cle = "Statistiques", libelle = "Mes statistiques" },
-        { cle = "Système", libelle = "Système et FPS" },
-        { cle = "Paramètres", libelle = "Réglages du menu" },
+        { cle = "Auto Farm", libelle = "Récolte de pièces", court = "Farm" },
+        { cle = "Visuel", libelle = "Vision et repérage", court = "Vision" },
+        { cle = "Déplacement", libelle = "Mouvements", court = "Mouvement" },
+        { cle = "Combat", libelle = "Combat et défense", court = "Combat" },
+        { cle = "Joueurs", libelle = "Les joueurs", court = "Joueurs" },
+        { cle = "Avatar", libelle = "Mon avatar", court = "Avatar" },
+        { cle = "Statistiques", libelle = "Mes statistiques", court = "Stats" },
+        { cle = "Système", libelle = "Système et FPS", court = "Système" },
+        { cle = "Paramètres", libelle = "Réglages du menu", court = "Réglages" },
     }
     for i, onglet in ipairs(ORDRE_ONGLETS) do
-        ajouterOnglet(onglet.cle, i, onglet.libelle)
+        ajouterOnglet(onglet.cle, i, onglet.court)
         creerPage(onglet.cle)
+    end
+end
+do
+    for _, t in ipairs({ { "Auto Farm", "Récolte de pièces" }, { "Visuel", "Vision et repérage" }, { "Déplacement", "Mouvements" },
+        { "Combat", "Combat et défense" }, { "Joueurs", "Les joueurs" }, { "Avatar", "Mon avatar" },
+        { "Statistiques", "Mes statistiques" }, { "Système", "Système" }, { "Paramètres", "Réglages du menu" } }) do
+        section(pages[t[1]], t[2])
     end
 end
 local function construireInterfaceStats()
@@ -4157,7 +4158,7 @@ local definitionsTuiles = {
 }
 for i, definition in ipairs(definitionsTuiles) do
     local tuile = creer("Frame", {
-        Name = "TuileStat" .. i, LayoutOrder = i, BackgroundColor3 = Color3.fromRGB(20, 20, 20),
+        Name = "TuileStat" .. i, LayoutOrder = i, BackgroundColor3 = Color3.fromRGB(16, 23, 42),
         BackgroundTransparency = 0.08, BorderSizePixel = 0,
     }, grilleStats)
     coins(tuile, 8)
@@ -4231,7 +4232,7 @@ local texteVideGraphique = texte(zoneGraphique, {
     Size = UDim2.fromScale(1, 1), Text = "Aucune partie enregistrée pour l'instant",
     TextColor3 = COL.MUET, TextSize = 11, TextXAlignment = Enum.TextXAlignment.Center, Visible = false,
 })
-local COULEUR_BARRE_PASSEE = Color3.fromRGB(150, 42, 56)
+local COULEUR_BARRE_PASSEE = Color3.fromRGB(30, 96, 150)
 local function pasGraduation(maximum)
     local pas = 1
     for _, p in ipairs({ 1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000 }) do
@@ -4254,12 +4255,9 @@ lancerTache(function()
             statsMM2.victoires.murder, statsMM2.victoires.sherif, statsMM2.victoires.innocent)
         local liste = {}
         local debut = math.max(1, #statsMM2.parties - 10)
-        for i = debut, #statsMM2.parties do liste[#liste + 1] = statsMM2.parties[i] end
-        liste[#liste + 1] = statsMM2.piecesPartie
-        local maximum = 0
-        for _, v in ipairs(liste) do maximum = math.max(maximum, v) end
-        local pas = math.max(10, pasGraduation(maximum))
-        local hautAxe = pas * 5
+        for i = debut, #statsMM2.parties do liste[#liste + 1] = math.min(statsMM2.parties[i], 50) end
+        liste[#liste + 1] = math.min(statsMM2.piecesPartie, 50)
+        local pas, hautAxe = 10, 50 -- le sac est limité à 50 pièces
         for k = 0, 5 do etiquettesY[k].Text = tostring(pas * k) end
         local vide = #statsMM2.parties == 0 and statsMM2.piecesPartie == 0
         texteVideGraphique.Visible = vide
@@ -4286,10 +4284,10 @@ lancerTache(function()
             end
         end
         if #statsMM2.parties > 0 then
-            local somme, record = 0, 0
-            for _, v in ipairs(statsMM2.parties) do somme = somme + v record = math.max(record, v) end
-            texteResumeGraphique.Text = string.format("Moyenne %d  ·  Record %d",
-                math.floor(somme / #statsMM2.parties + 0.5), record)
+            local somme = 0
+            for _, v in ipairs(statsMM2.parties) do somme = somme + math.min(v, 50) end
+            texteResumeGraphique.Text = string.format("Moyenne %d",
+                math.floor(somme / #statsMM2.parties + 0.5))
         else
             texteResumeGraphique.Text = "En attente de la fin d'une partie"
         end
@@ -5412,7 +5410,7 @@ local function creerEntree(autre)
     })
     local bTPA = creer("TextButton", {
         Size = UDim2.fromOffset(70, 28), Position = UDim2.new(1, -86, 0.5, -14),
-        BackgroundColor3 = Color3.fromRGB(110, 20, 35), Text = "TPA", TextColor3 = COL.BLANC,
+        BackgroundColor3 = Color3.fromRGB(40, 62, 104), Text = "TPA", TextColor3 = COL.BLANC,
         Font = Enum.Font.GothamBold, TextSize = 12, AutoButtonColor = false,
     }, c)
     coins(bTPA, 8)
@@ -5422,7 +5420,7 @@ local function creerEntree(autre)
     entrees[autre] = { carte = c, sub = sub, titre = titre, roleTexte = nil, roleCouleur = nil, titrePosition = nil }
 	    local bFling = creer("TextButton", {
         Size = UDim2.fromOffset(70, 28), Position = UDim2.new(1, -162, 0.5, -14),
-        BackgroundColor3 = Color3.fromRGB(220, 30, 50), Text = "FLING", TextColor3 = COL.BLANC,
+        BackgroundColor3 = Color3.fromRGB(77, 227, 255), Text = "FLING", TextColor3 = COL.BLANC,
         Font = Enum.Font.GothamBold, TextSize = 12, AutoButtonColor = false,
     }, c)
     coins(bFling, 8)
@@ -5528,9 +5526,9 @@ flyControl.farm = {
 local function construireAutoFarm()
 local pageAF = pages["Auto Farm"]
 local farmCfg = flyControl.farm
-local VERT_ON = Color3.fromRGB(255, 20, 50)
-local GRIS_PISTE = Color3.fromRGB(60, 60, 60)
-local BLEU_PISTE = Color3.fromRGB(255, 20, 50)
+local VERT_ON = Color3.fromRGB(22, 150, 210)
+local GRIS_PISTE = Color3.fromRGB(48, 69, 126)
+local BLEU_PISTE = Color3.fromRGB(22, 150, 210)
 local JAUNE_PIECE = Color3.fromRGB(255, 255, 255)
 local DISTANCE_CONTACT = 6
 local DUREE_CONTACT = 0.12
@@ -5620,7 +5618,7 @@ if bordurePanneau then
 	bordurePanneau.Color = VERT_ON
 	bordurePanneau.Transparency = 0.45
 end
-local iconePiece = creer("Frame", { Size = UDim2.fromOffset(30, 30), Position = UDim2.fromOffset(14, 13), BackgroundColor3 = Color3.fromRGB(24, 24, 24), BorderSizePixel = 0 }, panneau)
+local iconePiece = creer("Frame", { Size = UDim2.fromOffset(30, 30), Position = UDim2.fromOffset(14, 13), BackgroundColor3 = Color3.fromRGB(19, 27, 50), BorderSizePixel = 0 }, panneau)
 pilule(iconePiece)
 creer("UIStroke", { Thickness = 1.5, Color = JAUNE_PIECE, Transparency = 0.4, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, iconePiece)
 texte(iconePiece, { Size = UDim2.fromScale(1, 1), Text = "◉", TextColor3 = JAUNE_PIECE, Font = Enum.Font.GothamBold, TextSize = 15, TextXAlignment = Enum.TextXAlignment.Center })
@@ -5634,9 +5632,10 @@ local ligne4 = texte(panneau, { Size = UDim2.new(1, -72, 0, 14), Position = UDim
 local function interrupteurVert(nom, description, defaut, rappel)
     local cle = cleConfigControle(pageAF, nom, "farm_toggle")
     defaut = valeurConfig(cle, defaut)
-    local c = carte(pageAF, 68)
-	texte(c, { Size = UDim2.new(1, -100, 0, 18), Position = UDim2.fromOffset(16, 10), Text = nom, Font = Enum.Font.GothamBold, TextSize = 13 })
-	texte(c, { Size = UDim2.new(1, -100, 0, 28), Position = UDim2.fromOffset(16, 29), Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 11, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd })
+    local c = carte(pageAF, 80)
+    c.Size = UDim2.new(0.5, -5, 0, 80)
+	texte(c, { Size = UDim2.new(1, -100, 0, 18), Position = UDim2.fromOffset(22, 11), Text = nom, Font = Enum.Font.GothamBold, TextSize = 12 })
+	texte(c, { Size = UDim2.new(1, -100, 0, 28), Position = UDim2.fromOffset(22, 31), Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 10, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd })
 	local piste = creer("TextButton", { Size = UDim2.fromOffset(46, 24), Position = UDim2.new(1, -62, 0, 22), Text = "", AutoButtonColor = false, BackgroundColor3 = GRIS_PISTE }, c)
 	pilule(piste)
 	local rond = creer("Frame", { Size = UDim2.fromOffset(18, 18), Position = UDim2.fromOffset(3, 3), BackgroundColor3 = COL.BLANC, BorderSizePixel = 0 }, piste)
@@ -5670,8 +5669,9 @@ local function curseurVert(nom, note, minimum, maximum, defaut, rappel)
     if type(valeurChargee) == "number" then defaut = bornerValeurCurseur(valeurChargee, minimum, maximum) end
     defaut = bornerValeurCurseur(defaut, minimum, maximum)
     local c = carte(pageAF, 90)
-    texte(c, { Size = UDim2.new(1, -120, 0, 18), Position = UDim2.fromOffset(16, 10), Text = nom, Font = Enum.Font.GothamBold, TextSize = 13 })
-    texte(c, { Size = UDim2.new(1, -120, 0, 28), Position = UDim2.fromOffset(16, 29), Text = (flyControl.textes[nom] or {})[2] or note, TextColor3 = COL.MUET, TextSize = 10, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd })
+    c.Size = UDim2.new(0.5, -5, 0, 90)
+    texte(c, { Size = UDim2.new(1, -120, 0, 18), Position = UDim2.fromOffset(22, 11), Text = nom, Font = Enum.Font.GothamBold, TextSize = 12 })
+    texte(c, { Size = UDim2.new(1, -120, 0, 28), Position = UDim2.fromOffset(22, 31), Text = (flyControl.textes[nom] or {})[2] or note, TextColor3 = COL.MUET, TextSize = 10, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd })
     local valeurLabel = creer("TextBox", {
         Size = UDim2.fromOffset(48, 22), Position = UDim2.new(1, -64, 0, 11),
         BackgroundColor3 = COL.CARTE_CLAIRE, Text = formaterValeurCurseur(defaut, ""),
@@ -5679,14 +5679,14 @@ local function curseurVert(nom, note, minimum, maximum, defaut, rappel)
         Font = Enum.Font.GothamBold, ClearTextOnFocus = false, TextEditable = true, MultiLine = false,
     }, c)
     coins(valeurLabel, 6)
-    local piste = creer("Frame", { Size = UDim2.new(1, -32, 0, 5), Position = UDim2.fromOffset(16, 70), BackgroundColor3 = GRIS_PISTE, BorderSizePixel = 0 }, c)
+    local piste = creer("Frame", { Size = UDim2.new(1, -44, 0, 5), Position = UDim2.fromOffset(22, 70), BackgroundColor3 = GRIS_PISTE, BorderSizePixel = 0 }, c)
     pilule(piste)
-    local rempli = creer("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.fromRGB(255, 20, 50), BorderSizePixel = 0 }, piste)
+    local rempli = creer("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.fromRGB(77, 227, 255), BorderSizePixel = 0 }, piste)
     pilule(rempli)
     local rond = creer("Frame", { Size = UDim2.fromOffset(15, 15), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0, 0.5), BackgroundColor3 = COL.BLANC, BorderSizePixel = 0, ZIndex = 2 }, piste)
-    creer("UIStroke", { Thickness = 1.5, Color = Color3.fromRGB(255, 20, 50), ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, rond)
+    creer("UIStroke", { Thickness = 1.5, Color = Color3.fromRGB(77, 227, 255), ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, rond)
 	pilule(rond)
-    local zone = creer("TextButton", { Size = UDim2.new(1, -32, 0, 24), Position = UDim2.fromOffset(16, 60), BackgroundTransparency = 1, Text = "", AutoButtonColor = false }, c)
+    local zone = creer("TextButton", { Size = UDim2.new(1, -44, 0, 24), Position = UDim2.fromOffset(22, 60), BackgroundTransparency = 1, Text = "", AutoButtonColor = false }, c)
     local valeurActuelle = nil
     local function placer(valeur)
         local rel = math.clamp((valeur - minimum) / math.max(maximum - minimum, 0.000001), 0, 1)
@@ -8215,11 +8215,11 @@ local function boutonCible(libelle, position, taille, couleur, action)
 end
 boutonCible("◀", UDim2.fromOffset(22, 52), UDim2.fromOffset(34, 30), COL.CARTE_CLAIRE, function() changerCible(-1) end)
 boutonCible("▶", UDim2.fromOffset(60, 52), UDim2.fromOffset(34, 30), COL.CARTE_CLAIRE, function() changerCible(1) end)
-boutonCible("ÉPAULES", UDim2.new(1, -206, 0, 52), UDim2.fromOffset(92, 30), Color3.fromRGB(220, 30, 50), function()
+boutonCible("ÉPAULES", UDim2.new(1, -206, 0, 52), UDim2.fromOffset(92, 30), Color3.fromRGB(77, 227, 255), function()
     rafraichirCibles()
     if cibleChoisie then demarrerSuivi("epaules", cibleChoisie) else noterSuivi("Aucun joueur à cibler", COL.ORANGE) end
 end)
-boutonCible("ORBITE", UDim2.new(1, -108, 0, 52), UDim2.fromOffset(92, 30), Color3.fromRGB(110, 20, 35), function()
+boutonCible("ORBITE", UDim2.new(1, -108, 0, 52), UDim2.fromOffset(92, 30), Color3.fromRGB(40, 62, 104), function()
     rafraichirCibles()
     if cibleChoisie then demarrerSuivi("orbite", cibleChoisie) else noterSuivi("Aucun joueur à cibler", COL.ORANGE) end
 end)
@@ -8243,7 +8243,7 @@ majHistoriqueNotifications = function()
     texteHistorique.Text = #lignes > 0 and table.concat(lignes, "\n") or "Aucune notification récente."
 end
 carteBouton(pages["Système"], "Tester une notification", "Envoie un écho au centre de notifications", "Tester", COL.VIOLET, function()
-    if notifierInterface then notifierInterface("Notification de test TÉNÈBRES", COL.ORCHIDEE, "test_" .. tostring(os.clock())) end
+    if notifierInterface then notifierInterface("Notification de test NOVA", COL.ORCHIDEE, "test_" .. tostring(os.clock())) end
 end)
 carteBouton(pages["Système"], "Effacer l'historique", "Page blanche pour tes notifications", "Effacer", COL.GRIS, function()
     table.clear(historiqueNotifications)
@@ -8764,7 +8764,7 @@ rafraichirEmotes = function()
         end
         local estFavori = favoris[e.emote.nom] == true
         e.etoile.Text = estFavori and "★" or "☆"
-        e.etoile.TextColor3 = estFavori and Color3.fromRGB(255, 20, 50) or COL.MUET
+        e.etoile.TextColor3 = estFavori and Color3.fromRGB(77, 227, 255) or COL.MUET
         local actif = (emoteCourante == e.emote) and piste ~= nil
         e.bouton.Text = actif and "Actif" or "Jouer"
         e.bouton.BackgroundColor3 = actif and COL.VERT or COL.VIOLET
@@ -9239,7 +9239,7 @@ local function fermerScript()
         environnementGlobal.__TENEBRES_FERMER = nil
     end
 end
-carteBouton(pages["Paramètres"], "Fermer le script", "Éteins les Ténèbres jusqu'à la prochaine nuit", "Fermer", COL.ROUGE, function()
+carteBouton(pages["Paramètres"], "Fermer le script", "Éteins NOVA jusqu'à la prochaine fois", "Fermer", COL.ROUGE, function()
     fermerScript()
 end)
 pcall(function()
@@ -9247,6 +9247,50 @@ pcall(function()
     env.__TENEBRES_FERMER = fermerScript
 end)
 end
+;(function()
+    for _, page in pairs(pages) do
+        local elements = {}
+        for _, o in ipairs(page:GetChildren()) do
+            if o:IsA("GuiObject") then elements[#elements + 1] = o end
+        end
+        table.sort(elements, function(a, b) return a.LayoutOrder < b.LayoutOrder end)
+        local suite = {}
+        local function ranger()
+            if #suite == 0 then return end
+            local ordresLibres, hauteurs, groupes = {}, {}, {}
+            for _, c in ipairs(suite) do
+                ordresLibres[#ordresLibres + 1] = c.LayoutOrder
+                local h = c.Size.Y.Offset
+                if not groupes[h] then
+                    groupes[h] = {}
+                    hauteurs[#hauteurs + 1] = h
+                end
+                table.insert(groupes[h], c)
+            end
+            -- les paires d'abord, les cartes seules ensuite (en pleine largeur)
+            local paires, seules = {}, {}
+            for _, h in ipairs(hauteurs) do
+                local g = groupes[h]
+                for i = 1, #g - 1, 2 do
+                    paires[#paires + 1] = g[i]
+                    paires[#paires + 1] = g[i + 1]
+                end
+                if #g % 2 == 1 then
+                    local c = g[#g]
+                    c.Size = UDim2.new(1, 0, 0, h)
+                    seules[#seules + 1] = c
+                end
+            end
+            for _, c in ipairs(seules) do paires[#paires + 1] = c end
+            for i, c in ipairs(paires) do c.LayoutOrder = ordresLibres[i] end
+            suite = {}
+        end
+        for _, o in ipairs(elements) do
+            if o.Size.X.Scale == 0.5 then suite[#suite + 1] = o else ranger() end
+        end
+        ranger()
+    end
+end)()
 selectionner("Auto Farm")
 local reduit = false
 local function sauvegarderPositionBarre()
@@ -9390,8 +9434,8 @@ end)
 	cadre.GroupTransparency = 1
 	local introAnnulee = false
 	local ok = pcall(function()
-		local ROUGE = Color3.fromRGB(255, 35, 68)
-		local ROUGE_CLAIR = Color3.fromRGB(255, 105, 125)
+		local ROUGE = Color3.fromRGB(77, 227, 255)
+		local ROUGE_CLAIR = Color3.fromRGB(150, 235, 255)
 		local NOIR = Color3.fromRGB(0, 0, 0)
 		local BLANC = Color3.fromRGB(255, 255, 255)
 		local GRIS = Color3.fromRGB(150, 150, 150)
@@ -9424,7 +9468,7 @@ end)
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.fromScale(0.5, 0.48),
 			Size = UDim2.fromScale(0.9, 0.9),
-			BackgroundColor3 = Color3.fromRGB(20, 20, 20),
+			BackgroundColor3 = Color3.fromRGB(16, 23, 42),
 			BackgroundTransparency = 0.66,
 			BorderSizePixel = 0,
 			ZIndex = 891,
@@ -9503,14 +9547,14 @@ end)
 		arrondir(anneauAccent, 255)
 		garder(creer("UIStroke", {
 			Thickness = 2,
-			Color = Color3.fromRGB(213, 43, 65),
+			Color = Color3.fromRGB(77, 227, 255),
 			Transparency = 0.18,
 		}, anneauAccent))
 		local haloEmbleme = frame(centre, {
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.fromScale(0.5, 0.48),
 			Size = UDim2.fromOffset(112, 112),
-			BackgroundColor3 = Color3.fromRGB(30, 30, 30),
+			BackgroundColor3 = Color3.fromRGB(24, 34, 63),
 			BackgroundTransparency = 0.04,
 			BorderSizePixel = 0,
 			ZIndex = 903,
@@ -9520,8 +9564,8 @@ end)
 			Rotation = 45,
 			Color = ColorSequence.new({
 				ColorSequenceKeypoint.new(0, Color3.fromRGB(120, 120, 120)),
-				ColorSequenceKeypoint.new(0.45, Color3.fromRGB(40, 40, 40)),
-				ColorSequenceKeypoint.new(1, Color3.fromRGB(12, 12, 12)),
+				ColorSequenceKeypoint.new(0.45, Color3.fromRGB(32, 46, 84)),
+				ColorSequenceKeypoint.new(1, Color3.fromRGB(9, 13, 25)),
 			}),
 		}, haloEmbleme))
 		local embleme = frame(centre, {
@@ -9541,10 +9585,10 @@ end)
 		}, embleme))
 		local lettre = label(embleme, {
 			Size = UDim2.fromScale(1, 1),
-			Text = "T",
+			Text = "N",
 			Font = Enum.Font.GothamBlack,
 			TextSize = 52,
-			TextColor3 = Color3.fromRGB(200, 30, 52),
+			TextColor3 = Color3.fromRGB(77, 227, 255),
 			TextXAlignment = Enum.TextXAlignment.Center,
 			TextYAlignment = Enum.TextYAlignment.Center,
 			Rotation = -45,
@@ -9569,14 +9613,14 @@ end)
 			AnchorPoint = Vector2.new(0.5, 0),
 			Position = UDim2.new(0.5, 0, 0, 205),
 			Size = UDim2.new(1, -24, 0, 44),
-			Text = "LES TÉNÈBRES",
+			Text = "NOVA",
 			Font = Enum.Font.GothamBlack,
 			TextSize = 31,
 			TextColor3 = BLANC,
 			TextXAlignment = Enum.TextXAlignment.Center,
 			TextYAlignment = Enum.TextYAlignment.Center,
 			ZIndex = 906,
-			TextStrokeColor3 = Color3.fromRGB(130, 0, 24),
+			TextStrokeColor3 = Color3.fromRGB(30, 96, 150),
 			TextStrokeTransparency = 0.55,
 		})
 		local signature = label(scene, {
@@ -9632,7 +9676,7 @@ end)
 			AnchorPoint = Vector2.new(0.5, 0),
 			Position = UDim2.new(0.5, 0, 0, 342),
 			Size = UDim2.new(0.76, 0, 0, 4),
-			BackgroundColor3 = Color3.fromRGB(45, 45, 45),
+			BackgroundColor3 = Color3.fromRGB(36, 51, 94),
 			BorderSizePixel = 0,
 			ZIndex = 905,
 			ClipsDescendants = true,
@@ -9647,9 +9691,9 @@ end)
 		arrondir(remplissage, 8)
 		garder(creer("UIGradient", {
 			Color = ColorSequence.new({
-				ColorSequenceKeypoint.new(0, Color3.fromRGB(119, 29, 47)),
-				ColorSequenceKeypoint.new(0.55, Color3.fromRGB(220, 43, 68)),
-				ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 143, 153)),
+				ColorSequenceKeypoint.new(0, Color3.fromRGB(40, 62, 104)),
+				ColorSequenceKeypoint.new(0.55, Color3.fromRGB(77, 227, 255)),
+				ColorSequenceKeypoint.new(1, Color3.fromRGB(150, 235, 255)),
 			}),
 		}, remplissage))
 		local pourcentage = label(scene, {
@@ -9727,7 +9771,7 @@ end)
 			{0.39, "SYNCHRONISATION", "Activation des composants du menu"},
 			{0.64, "SYSTÈME VISUEL", "Préparation des affichages et des chams"},
 			{0.86, "CALIBRAGE FINAL", "Dernières vérifications de l'interface"},
-			{1.00, "ACCÈS AUTORISÉ", "Bienvenue dans Les Ténèbres"},
+			{1.00, "ACCÈS AUTORISÉ", "Bienvenue dans NOVA"},
 		}
 		local precedent = 0
 		for _, etape in ipairs(etapes) do
