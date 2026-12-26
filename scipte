@@ -51,7 +51,7 @@ local function chargerLogoTRouge()
     return false
 end
 task.spawn(function()
-    local ok, pret = false, false -- logo texte NOVA
+    local ok, pret = false, false -- logo texte ZENITH HUB
     if not ok or not pret then return end
     LOGO_T_READY = true
     for i = #LOGO_T_TEXTES, 1, -1 do
@@ -114,7 +114,7 @@ local function lancerTache(fonction, ...)
             fonction(table.unpack(args, 1, args.n))
         end, debug.traceback)
         if not ok then
-            warn("[NOVA] Tâche interrompue : " .. tostring(erreur))
+            warn("[ZENITH HUB] Tâche interrompue : " .. tostring(erreur))
         end
     end)
 end
@@ -132,7 +132,7 @@ local function terminerChargement()
     for i = 1, #restaurationsEnAttente do
         local ok, erreur = pcall(restaurationsEnAttente[i])
         if not ok then
-            warn("[NOVA] Restauration ignorée : " .. tostring(erreur))
+            warn("[ZENITH HUB] Restauration ignorée : " .. tostring(erreur))
         end
     end
     table.clear(restaurationsEnAttente)
@@ -1612,7 +1612,7 @@ do
 						end
 						if not fonction and not avertit then
 							avertit = true
-							warn("[NOVA] GetPlayerData introuvable : lecture active des rôles indisponible")
+							warn("[ZENITH HUB] GetPlayerData introuvable : lecture active des rôles indisponible")
 						end
 					end
 				end
@@ -2813,7 +2813,7 @@ icone.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 icone.BackgroundTransparency = 0
 local texteIcone = texte(icone, {
     Size = UDim2.fromScale(1, 1),
-    Text = "N",
+    Text = "Z",
     Font = Enum.Font.GothamBlack,
     TextSize = 30,
     TextColor3 = Color3.fromRGB(77, 227, 255),
@@ -2859,7 +2859,7 @@ end
 figerTexte(texte(entete, {
     Size = UDim2.fromOffset(200, 24),
     Position = UDim2.fromOffset(66, 10),
-    Text = "NOVA",
+    Text = "ZENITH HUB",
     Font = Enum.Font.GothamBlack,
     TextSize = 21,
     TextColor3 = Color3.fromRGB(255, 255, 255),
@@ -2867,7 +2867,7 @@ figerTexte(texte(entete, {
     TextStrokeTransparency = 0.78,
     TextXAlignment = Enum.TextXAlignment.Center,
     TextYAlignment = Enum.TextYAlignment.Center,
-}), "NOVA")
+}), "ZENITH HUB")
 figerTexte(texte(entete, {
     Size = UDim2.fromOffset(200, 16),
     Position = UDim2.fromOffset(66, 34),
@@ -2903,7 +2903,7 @@ creer("UIStroke", {
 }, version)
 texte(version, {
     Size = UDim2.fromScale(1, 1),
-    Text = "VERSION 2.0",
+    Text = "VERSION 2.6.3",
     TextColor3 = Color3.fromRGB(77, 227, 255),
     Font = Enum.Font.GothamBold,
     TextSize = 11,
@@ -3221,7 +3221,7 @@ local function creerPage(nom)
 		ScrollBarThickness = 3, ScrollBarImageColor3 = COL.VIOLET,
 		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, Visible = false,
 	}, contenu)
-	creer("UIListLayout", { Padding = UDim.new(0, 9), SortOrder = Enum.SortOrder.LayoutOrder, FillDirection = Enum.FillDirection.Horizontal, Wraps = true }, p)
+	creer("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, FillDirection = Enum.FillDirection.Horizontal, Wraps = true }, p)
 	creer("UIPadding", {
 		PaddingTop = UDim.new(0, 16), PaddingLeft = UDim.new(0, 18),
 		PaddingRight = UDim.new(0, 18), PaddingBottom = UDim.new(0, 16),
@@ -3359,8 +3359,8 @@ flyControl.textes = {
 	["Saut infini"] = { "Sauter sans limite", "Appuie sur Espace autant de fois que tu veux pour continuer à monter en l'air." },
 	["Gravité"] = { "Flotter comme dans l'espace", "Règle la gravité. Plus le chiffre est bas, plus tu sautes haut et retombes lentement." },
 	["Activer l'auto farm"] = { "Pièces automatiques", "Ramasse les pièces à ta place, caché sous le sol, manche après manche." },
-	["Invisible"] = { "Se cacher", "Au lobby, ton personnage attend caché sous le sol. Il remonte quand la manche commence." },
-	["Vitesse"] = { "Vitesse de ramassage", "Vitesse de déplacement entre les pièces. 30 est le réglage le plus rapide." },
+	["Invisible"] = { "Se cacher", "Attend sous le lobby, puis dans les airs avant la première pièce. Désactivé : TP direct à la 1re pièce." },
+	["Vitesse"] = { "Vitesse de ramassage", "Vitesse de déplacement entre les pièces. 20 est le réglage le plus rapide." },
 	["Éviter le murder"] = { "Fuir le tueur", "N'approche pas les pièces situées à moins de 30 studs du tueur." },
 	["Éviter les autres farmeurs"] = { "Éviter la concurrence", "Repère les joueurs qui farment et choisit d'autres pièces pour ne pas les croiser." },
 	["Fling le murder à la fin"] = { "Éjecter le tueur à la fin", "Quand ton sac est plein ou que la map est vide, projette le tueur hors du jeu." },
@@ -3453,17 +3453,17 @@ end
 local function interrupteur(page, nom, description, defaut, rappel)
     local cle = cleConfigControle(page, nom, "toggle")
     defaut = valeurConfig(cle, defaut)
-    local c = carte(page, 80)
-    c.Size = UDim2.new(0.5, -5, 0, 80)
+    local c = carte(page, 70)
+    c.Size = UDim2.new(0.5, -5, 0, 70)
 	texte(c, {
-		Size = UDim2.new(1, -112, 0, 18), Position = UDim2.fromOffset(22, 11),
-		Text = nom, Font = Enum.Font.GothamBold, TextSize = 12,
+		Size = UDim2.new(1, -112, 0, 18), Position = UDim2.fromOffset(18, 11),
+		Text = nom, Font = Enum.Font.GothamBold, TextSize = 14,
 	})
 	texte(c, {
-		Size = UDim2.new(1, -112, 0, 32), Position = UDim2.fromOffset(22, 31),
-		Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 10, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd,
+		Size = UDim2.new(1, -112, 0, 32), Position = UDim2.fromOffset(18, 31),
+		Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 12, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd,
 	})
-    local inter = creerInterrupteurDans(c, -62, 22, defaut, function(v)
+    local inter = creerInterrupteurDans(c, -62, 23, defaut, function(v)
         enregistrerConfig(cle, v)
         rappel(v)
     end)
@@ -3487,15 +3487,15 @@ local function optionCurseur(page, nom, description, minimum, maximum, defaut, s
     local valeurChargee = valeurConfig(cleValeur, defaut)
     if type(valeurChargee) == "number" then defaut = bornerValeurCurseur(valeurChargee, minimum, maximum) end
     defaut = bornerValeurCurseur(defaut, minimum, maximum)
-    local c = carte(page, 104)
-    c.Size = UDim2.new(0.5, -5, 0, 104)
+    local c = carte(page, 60)
+    c.Name = "Curseur"
     texte(c, {
-        Size = UDim2.new(1, -112, 0, 18), Position = UDim2.fromOffset(22, 11),
-        Text = nom, Font = Enum.Font.GothamBold, TextSize = 12,
+        Size = UDim2.new(0.46, -18, 0, 18), Position = UDim2.fromOffset(18, 11),
+        Text = nom, Font = Enum.Font.GothamBold, TextSize = 14,
     })
     texte(c, {
-        Size = UDim2.new(1, -112, 0, 32), Position = UDim2.fromOffset(22, 31),
-        Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 10, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd,
+        Size = UDim2.new(0.46, -18, 0, 15), Position = UDim2.fromOffset(18, 33),
+        Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 12, TextWrapped = false, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd,
     })
     local inter = nil
     if rappelInterrupteur then
@@ -3514,7 +3514,7 @@ local function optionCurseur(page, nom, description, minimum, maximum, defaut, s
         end)
     end
     local piste = creer("Frame", {
-        Size = UDim2.new(1, -136, 0, 6), Position = UDim2.fromOffset(22, 76),
+        Size = UDim2.new(0.52, -158, 0, 6), Position = UDim2.new(0.48, 0, 0, 27),
         BackgroundColor3 = COL.GRIS, BorderSizePixel = 0,
     }, c)
     pilule(piste)
@@ -3528,7 +3528,7 @@ local function optionCurseur(page, nom, description, minimum, maximum, defaut, s
     pilule(rond)
     creer("UIStroke", { Thickness = 1.5, Color = Color3.fromRGB(77, 227, 255), ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, rond)
     local puce = creer("Frame", {
-        Size = UDim2.fromOffset(64, 24), Position = UDim2.new(1, -80, 0, 67),
+        Size = UDim2.fromOffset(64, 24), Position = UDim2.new(1, -140, 0, 18),
         BackgroundColor3 = COL.CARTE_CLAIRE, BorderSizePixel = 0,
     }, c)
     pilule(puce)
@@ -3541,7 +3541,7 @@ local function optionCurseur(page, nom, description, minimum, maximum, defaut, s
         TextEditable = true, MultiLine = false,
     }, puce)
     local zone = creer("TextButton", {
-        Size = UDim2.new(1, -136, 0, 28), Position = UDim2.fromOffset(22, 65),
+        Size = UDim2.new(0.52, -158, 0, 28), Position = UDim2.new(0.48, 0, 0, 16),
         BackgroundTransparency = 1, Text = "", AutoButtonColor = false,
     }, c)
     local valeurActuelle = nil
@@ -3613,20 +3613,20 @@ local function optionCurseur(page, nom, description, minimum, maximum, defaut, s
 end
 local captureEnCours = false
 local function carteTouche(page, nom, description, lire, ecrire, cleConfig, effacable)
-	local c = carte(page, 80)
-    c.Size = UDim2.new(0.5, -5, 0, 80)
+	local c = carte(page, 70)
+	c.Size = UDim2.new(0.5, -5, 0, 70)
 	texte(c, {
-		Size = UDim2.new(1, -140, 0, 18), Position = UDim2.fromOffset(22, 11),
-		Text = nom, Font = Enum.Font.GothamBold, TextSize = 12,
+		Size = UDim2.new(1, -116, 0, 18), Position = UDim2.fromOffset(18, 11),
+		Text = nom, Font = Enum.Font.GothamBold, TextSize = 14,
 	})
 	texte(c, {
-		Size = UDim2.new(1, -140, 0, 32), Position = UDim2.fromOffset(22, 31),
-		Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 10, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd,
+		Size = UDim2.new(1, -116, 0, 32), Position = UDim2.fromOffset(18, 31),
+		Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 12, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd,
 	})
 	local b = creer("TextButton", {
-		Size = UDim2.fromOffset(100, 28), Position = UDim2.new(1, -116, 0.5, -14),
+		Size = UDim2.fromOffset(76, 28), Position = UDim2.new(1, -90, 0.5, -14),
 		BackgroundColor3 = COL.CARTE_CLAIRE, Text = (lire() and lire().Name or "Aucune"), TextColor3 = COL.TEXTE,
-		Font = Enum.Font.GothamMedium, TextSize = 12, AutoButtonColor = false,
+		Font = Enum.Font.GothamMedium, TextSize = 13, AutoButtonColor = false,
 	}, c)
 	coins(b, 8)
 	creer("UIStroke", { Thickness = 1, Color = COL.BORDURE, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
@@ -3668,20 +3668,20 @@ local function carteTouche(page, nom, description, lire, ecrire, cleConfig, effa
 	end)
 end
 local function carteBouton(page, nom, description, libelle, couleur, action)
-	local c = carte(page, 80)
-    c.Size = UDim2.new(0.5, -5, 0, 80)
+	local c = carte(page, 70)
+	c.Size = UDim2.new(0.5, -5, 0, 70)
 	texte(c, {
-		Size = UDim2.new(1, -140, 0, 18), Position = UDim2.fromOffset(22, 11),
-		Text = nom, Font = Enum.Font.GothamBold, TextSize = 12,
+		Size = UDim2.new(1, -116, 0, 18), Position = UDim2.fromOffset(18, 11),
+		Text = nom, Font = Enum.Font.GothamBold, TextSize = 14,
 	})
 	texte(c, {
-		Size = UDim2.new(1, -140, 0, 32), Position = UDim2.fromOffset(22, 31),
-		Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 10, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd,
+		Size = UDim2.new(1, -116, 0, 32), Position = UDim2.fromOffset(18, 31),
+		Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 12, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd,
 	})
 	local b = creer("TextButton", {
-		Size = UDim2.fromOffset(100, 28), Position = UDim2.new(1, -116, 0.5, -14),
+		Size = UDim2.fromOffset(76, 28), Position = UDim2.new(1, -90, 0.5, -14),
 		BackgroundColor3 = couleur, Text = libelle, TextColor3 = COL.BLANC,
-		Font = Enum.Font.GothamBold, TextSize = 12, AutoButtonColor = false,
+		Font = Enum.Font.GothamBold, TextSize = 14, AutoButtonColor = false,
 	}, c)
 	coins(b, 8)
 	connecter(b.MouseEnter, function() tw(b, { BackgroundTransparency = 0.2 }, 0.12) end)
@@ -3734,7 +3734,7 @@ creer("UIStroke", {
 }, iconeB)
 local texteIconeB = texte(iconeB, {
     Size = UDim2.fromScale(1, 1),
-    Text = "N",
+    Text = "Z",
     Font = Enum.Font.GothamBlack,
     TextSize = 23,
     TextColor3 = Color3.fromRGB(77, 227, 255),
@@ -3768,13 +3768,13 @@ figerTexte(texte(barreG, {
     Name = "TitreBarreReduite",
     Size = UDim2.fromOffset(91, 13),
     Position = UDim2.fromOffset(55, 7),
-    Text = "NOVA",
+    Text = "ZENITH HUB",
     Font = Enum.Font.GothamBlack,
     TextSize = 9,
     TextColor3 = Color3.fromRGB(255, 255, 255),
     TextXAlignment = Enum.TextXAlignment.Left,
     TextYAlignment = Enum.TextYAlignment.Center,
-}), "NOVA")
+}), "ZENITH HUB")
 figerTexte(texte(barreG, {
     Name = "SousTitreBarreReduite",
     Size = UDim2.fromOffset(48, 10),
@@ -4126,13 +4126,6 @@ do
     for i, onglet in ipairs(ORDRE_ONGLETS) do
         ajouterOnglet(onglet.cle, i, onglet.court)
         creerPage(onglet.cle)
-    end
-end
-do
-    for _, t in ipairs({ { "Auto Farm", "Récolte de pièces" }, { "Visuel", "Vision et repérage" }, { "Déplacement", "Mouvements" },
-        { "Combat", "Combat et défense" }, { "Joueurs", "Les joueurs" }, { "Avatar", "Mon avatar" },
-        { "Statistiques", "Mes statistiques" }, { "Système", "Système" }, { "Paramètres", "Réglages du menu" } }) do
-        section(pages[t[1]], t[2])
     end
 end
 local function construireInterfaceStats()
@@ -4751,9 +4744,6 @@ optionCurseur(pages["Déplacement"], "Vitesse du Fly", "De la brise à la tempê
 end)
 flyControl.inters.noclip = interrupteur(pages["Déplacement"], "Noclip", "Aucun mur ne t'arrête, le sol te porte", flyControl.noclipOn, function(v)
     flyControl.activerNoclip(v)
-end)
-optionCurseur(pages["Déplacement"], "Transparence du noclip", "Fonds-toi dans le décor (sur ton écran)", 10, 95, flyControl.noclipTransp, "%", nil, function(v)
-    flyControl.setNoclipTransp(v)
 end)
 if flyControl.flyOn then flyControl.activerFly(true) end
 if flyControl.noclipOn then flyControl.activerNoclip(true) end
@@ -5510,7 +5500,7 @@ lancerTache(function()
 end)
 end
 flyControl.farm = {
-	vitesse = math.clamp(tonumber(valeurConfig("vitesseFarm", 30)) or 30, 0, 30),
+	vitesse = math.clamp(tonumber(valeurConfig("vitesseFarm", 20)) or 20, 0, 20),
 	mode = "glisse",
 	delaiTp = 350,
 	hauteur = "sous",
@@ -5612,7 +5602,7 @@ local function notif(message, couleur)
 		notifierInterface(message, couleur or COL.GRIS, "af_" .. tostring(os.clock()))
 	end
 end
-local panneau = carte(pageAF, 146)
+local panneau = carte(pageAF, 100)
 local bordurePanneau = panneau:FindFirstChildOfClass("UIStroke")
 if bordurePanneau then
 	bordurePanneau.Color = VERT_ON
@@ -5622,21 +5612,21 @@ local iconePiece = creer("Frame", { Size = UDim2.fromOffset(30, 30), Position = 
 pilule(iconePiece)
 creer("UIStroke", { Thickness = 1.5, Color = JAUNE_PIECE, Transparency = 0.4, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, iconePiece)
 texte(iconePiece, { Size = UDim2.fromScale(1, 1), Text = "◉", TextColor3 = JAUNE_PIECE, Font = Enum.Font.GothamBold, TextSize = 15, TextXAlignment = Enum.TextXAlignment.Center })
-texte(panneau, { Size = UDim2.new(1, -70, 0, 18), Position = UDim2.fromOffset(54, 12), Text = "Auto Farm", Font = Enum.Font.GothamBold, TextSize = 14 })
-local ligneEtat = texte(panneau, { Size = UDim2.new(1, -72, 0, 14), Position = UDim2.fromOffset(54, 33), Text = "État : Désactivé", TextColor3 = VERT_ON, TextSize = 11, Font = Enum.Font.GothamBold, TextTruncate = Enum.TextTruncate.AtEnd })
-local ligneRestantes = texte(panneau, { Size = UDim2.new(1, -72, 0, 14), Position = UDim2.fromOffset(54, 51), Text = "Pièces restantes sur la map : 0", TextColor3 = COL.MUET, TextSize = 11 })
-local ligne1 = texte(panneau, { Size = UDim2.new(1, -72, 0, 14), Position = UDim2.fromOffset(54, 69), Text = "Pièces par heure : 0", TextColor3 = COL.MUET, TextSize = 11 })
-local ligne2 = texte(panneau, { Size = UDim2.new(1, -72, 0, 14), Position = UDim2.fromOffset(54, 87), Text = "Pièces récoltées (session) : 0", TextColor3 = COL.MUET, TextSize = 11 })
-local ligne3 = texte(panneau, { Size = UDim2.new(1, -72, 0, 14), Position = UDim2.fromOffset(54, 105), Text = "Pièces récoltées (exécution) : 0", TextColor3 = COL.MUET, TextSize = 11 })
-local ligne4 = texte(panneau, { Size = UDim2.new(1, -72, 0, 14), Position = UDim2.fromOffset(54, 123), Text = "Farm depuis : 00:00:00", TextColor3 = COL.MUET, TextSize = 11 })
+texte(panneau, { Size = UDim2.new(1, -70, 0, 18), Position = UDim2.fromOffset(54, 9), Text = "Auto Farm", Font = Enum.Font.GothamBold, TextSize = 14 })
+local ligneEtat = texte(panneau, { Size = UDim2.new(1, -72, 0, 14), Position = UDim2.fromOffset(54, 29), Text = "État : Désactivé", TextColor3 = VERT_ON, TextSize = 11, Font = Enum.Font.GothamBold, TextTruncate = Enum.TextTruncate.AtEnd })
+local ligneRestantes = texte(panneau, { Size = UDim2.new(0.5, -40, 0, 14), Position = UDim2.fromOffset(54, 49), Text = "Pièces restantes sur la map : 0", TextColor3 = COL.MUET, TextSize = 11 })
+local ligne1 = texte(panneau, { Size = UDim2.new(0.5, -40, 0, 14), Position = UDim2.new(0.5, 20, 0, 49), Text = "Pièces par heure : 0", TextColor3 = COL.MUET, TextSize = 11 })
+local ligne2 = texte(panneau, { Size = UDim2.new(0.5, -40, 0, 14), Position = UDim2.fromOffset(54, 65), Text = "Pièces récoltées (session) : 0", TextColor3 = COL.MUET, TextSize = 11 })
+local ligne3 = texte(panneau, { Size = UDim2.new(0.5, -40, 0, 14), Position = UDim2.new(0.5, 20, 0, 65), Text = "Pièces récoltées (exécution) : 0", TextColor3 = COL.MUET, TextSize = 11 })
+local ligne4 = texte(panneau, { Size = UDim2.new(0.5, -40, 0, 14), Position = UDim2.fromOffset(54, 81), Text = "Farm depuis : 00:00:00", TextColor3 = COL.MUET, TextSize = 11 })
 local function interrupteurVert(nom, description, defaut, rappel)
     local cle = cleConfigControle(pageAF, nom, "farm_toggle")
     defaut = valeurConfig(cle, defaut)
-    local c = carte(pageAF, 80)
-    c.Size = UDim2.new(0.5, -5, 0, 80)
-	texte(c, { Size = UDim2.new(1, -100, 0, 18), Position = UDim2.fromOffset(22, 11), Text = nom, Font = Enum.Font.GothamBold, TextSize = 12 })
-	texte(c, { Size = UDim2.new(1, -100, 0, 28), Position = UDim2.fromOffset(22, 31), Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 10, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd })
-	local piste = creer("TextButton", { Size = UDim2.fromOffset(46, 24), Position = UDim2.new(1, -62, 0, 22), Text = "", AutoButtonColor = false, BackgroundColor3 = GRIS_PISTE }, c)
+    local c = carte(pageAF, 70)
+    c.Size = UDim2.new(0.5, -5, 0, 70)
+	texte(c, { Size = UDim2.new(1, -100, 0, 18), Position = UDim2.fromOffset(18, 11), Text = nom, Font = Enum.Font.GothamBold, TextSize = 14 })
+	texte(c, { Size = UDim2.new(1, -100, 0, 32), Position = UDim2.fromOffset(18, 31), Text = (flyControl.textes[nom] or {})[2] or description, TextColor3 = COL.MUET, TextSize = 12, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd })
+	local piste = creer("TextButton", { Size = UDim2.fromOffset(46, 24), Position = UDim2.new(1, -62, 0, 23), Text = "", AutoButtonColor = false, BackgroundColor3 = GRIS_PISTE }, c)
 	pilule(piste)
 	local rond = creer("Frame", { Size = UDim2.fromOffset(18, 18), Position = UDim2.fromOffset(3, 3), BackgroundColor3 = COL.BLANC, BorderSizePixel = 0 }, piste)
 	pilule(rond)
@@ -5668,25 +5658,25 @@ local function curseurVert(nom, note, minimum, maximum, defaut, rappel)
     local valeurChargee = valeurConfig(cle, defaut)
     if type(valeurChargee) == "number" then defaut = bornerValeurCurseur(valeurChargee, minimum, maximum) end
     defaut = bornerValeurCurseur(defaut, minimum, maximum)
-    local c = carte(pageAF, 90)
-    c.Size = UDim2.new(0.5, -5, 0, 90)
-    texte(c, { Size = UDim2.new(1, -120, 0, 18), Position = UDim2.fromOffset(22, 11), Text = nom, Font = Enum.Font.GothamBold, TextSize = 12 })
-    texte(c, { Size = UDim2.new(1, -120, 0, 28), Position = UDim2.fromOffset(22, 31), Text = (flyControl.textes[nom] or {})[2] or note, TextColor3 = COL.MUET, TextSize = 10, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd })
+    local c = carte(pageAF, 60)
+    c.Name = "Curseur"
+    texte(c, { Size = UDim2.new(0.46, -18, 0, 18), Position = UDim2.fromOffset(18, 11), Text = nom, Font = Enum.Font.GothamBold, TextSize = 14 })
+    texte(c, { Size = UDim2.new(0.46, -18, 0, 15), Position = UDim2.fromOffset(18, 33), Text = (flyControl.textes[nom] or {})[2] or note, TextColor3 = COL.MUET, TextSize = 12, TextWrapped = false, TextYAlignment = Enum.TextYAlignment.Top, TextTruncate = Enum.TextTruncate.AtEnd })
     local valeurLabel = creer("TextBox", {
-        Size = UDim2.fromOffset(48, 22), Position = UDim2.new(1, -64, 0, 11),
+        Size = UDim2.fromOffset(48, 22), Position = UDim2.new(1, -64, 0, 19),
         BackgroundColor3 = COL.CARTE_CLAIRE, Text = formaterValeurCurseur(defaut, ""),
         TextColor3 = COL.MUET, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Center,
         Font = Enum.Font.GothamBold, ClearTextOnFocus = false, TextEditable = true, MultiLine = false,
     }, c)
     coins(valeurLabel, 6)
-    local piste = creer("Frame", { Size = UDim2.new(1, -44, 0, 5), Position = UDim2.fromOffset(22, 70), BackgroundColor3 = GRIS_PISTE, BorderSizePixel = 0 }, c)
+    local piste = creer("Frame", { Size = UDim2.new(0.52, -90, 0, 5), Position = UDim2.new(0.48, 0, 0, 28), BackgroundColor3 = GRIS_PISTE, BorderSizePixel = 0 }, c)
     pilule(piste)
     local rempli = creer("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.fromRGB(77, 227, 255), BorderSizePixel = 0 }, piste)
     pilule(rempli)
     local rond = creer("Frame", { Size = UDim2.fromOffset(15, 15), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0, 0.5), BackgroundColor3 = COL.BLANC, BorderSizePixel = 0, ZIndex = 2 }, piste)
     creer("UIStroke", { Thickness = 1.5, Color = Color3.fromRGB(77, 227, 255), ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, rond)
 	pilule(rond)
-    local zone = creer("TextButton", { Size = UDim2.new(1, -44, 0, 24), Position = UDim2.fromOffset(22, 60), BackgroundTransparency = 1, Text = "", AutoButtonColor = false }, c)
+    local zone = creer("TextButton", { Size = UDim2.new(0.52, -90, 0, 28), Position = UDim2.new(0.48, 0, 0, 16), BackgroundTransparency = 1, Text = "", AutoButtonColor = false }, c)
     local valeurActuelle = nil
     local function placer(valeur)
         local rel = math.clamp((valeur - minimum) / math.max(maximum - minimum, 0.000001), 0, 1)
@@ -7294,6 +7284,34 @@ local function pas(dt)
 		derniereRecolte = t
 		farmCfg.relancer(t)
 	end
+	-- Invisible désactivé pendant une attente (en l'air ou sous le lobby) : retour sur la map si la
+	-- manche tourne et qu'on y joue, sinon retour au sol d'origine.
+	if not farmCfg.invisible and (farmCfg.hoverPos or farmCfg.cachePos) then
+		local piece = nil
+		if not mort and not finManche and not joueursElimines[joueur.Name]
+			and (farmCfg.tpMap or rolesServeur[joueur.Name] ~= nil) then
+			for i = 1, #piecesListe do
+				local p = piecesListe[i]
+				if recoltable(p) and not farmCfg.pieceDeLobby(p.Position) then
+					piece = p
+					break
+				end
+			end
+		end
+		if piece then
+			farmCfg.quitterCache(false)
+			farmCfg.reinitAttente(false)
+			pcall(function()
+				r.AssemblyLinearVelocity = Vector3.zero
+				r.AssemblyAngularVelocity = Vector3.zero
+				r.CFrame = CFrame.new(piece.Position + Vector3.new(0, 3, 0))
+			end)
+			farmCfg.tpMap = true
+			return
+		end
+		farmCfg.quitterCache(true)
+		farmCfg.reinitAttente(true)
+	end
 	-- Mode Invisible : au lobby, on reste caché 150 studs en dessous jusqu'au début de la manche.
 	do
 		local lobby = farmCfg.invisible and not enFarm and not flyControl.flyOn and farmCfg.lobbyPos
@@ -7398,75 +7416,81 @@ local function pas(dt)
 		if not armee or mort or horsManche or finManche or flingActif or enFarm then
 			farmCfg.reinitAttente(true)
 		elseif enJeu and not auLobby and not sacPlein and t >= pauseStallJusqua and not flyControl.flyOn and not enFarm then
-			if not farmCfg.hoverPos then
-				local okP, pose = pcall(posePropre, r)
-				local sol = (okP and pose) and pose.Position or r.Position
-				farmCfg.hoverSol = sol
-				farmCfg.sansSol = farmCfg.solSous(r.Position, 4, 60) == nil
-				-- 1500 studs au-dessus du sol ET 15000 studs sur le côté, mesurés depuis le bord de la map
-				local droite = Vector3.new(r.CFrame.RightVector.X, 0, r.CFrame.RightVector.Z)
-				droite = droite.Magnitude > 0.05 and droite.Unit or Vector3.new(1, 0, 0)
-				local base, demiLargeur = sol, 0
-				local conteneur = workspace:FindFirstChild("CoinContainer", true)
-				local map = conteneur and conteneur.Parent
-				if map and map ~= workspace and map:IsA("Model") then
-					local okB, cf, taille = pcall(map.GetBoundingBox, map)
-					if okB then
-						base = Vector3.new(cf.Position.X, sol.Y, cf.Position.Z)
-						demiLargeur = (math.abs(cf.RightVector:Dot(droite)) * taille.X
-							+ math.abs(cf.LookVector:Dot(droite)) * taille.Z) / 2
+			if farmCfg.invisible then
+				if not farmCfg.hoverPos then
+					local okP, pose = pcall(posePropre, r)
+					local sol = (okP and pose) and pose.Position or r.Position
+					farmCfg.hoverSol = sol
+					farmCfg.sansSol = farmCfg.solSous(r.Position, 4, 60) == nil
+					-- 1500 studs au-dessus du sol ET 15000 studs sur le côté, mesurés depuis le bord de la map
+					local droite = Vector3.new(r.CFrame.RightVector.X, 0, r.CFrame.RightVector.Z)
+					droite = droite.Magnitude > 0.05 and droite.Unit or Vector3.new(1, 0, 0)
+					local base, demiLargeur = sol, 0
+					local conteneur = workspace:FindFirstChild("CoinContainer", true)
+					local map = conteneur and conteneur.Parent
+					if map and map ~= workspace and map:IsA("Model") then
+						local okB, cf, taille = pcall(map.GetBoundingBox, map)
+						if okB then
+							base = Vector3.new(cf.Position.X, sol.Y, cf.Position.Z)
+							demiLargeur = (math.abs(cf.RightVector:Dot(droite)) * taille.X
+								+ math.abs(cf.LookVector:Dot(droite)) * taille.Z) / 2
+						end
+					end
+					farmCfg.hoverPos = base + Vector3.new(0, farmCfg.hauteurAttente, 0)
+						+ droite * (demiLargeur + farmCfg.decalageDroite)
+					farmCfg.attenteDebut = t
+					referenceY = sol.Y
+				end
+				local hp = farmCfg.hoverPos
+				local bv, bg = farmCfg.hoverBV, farmCfg.hoverBG
+				if not (bv and bv.Parent == r) then
+					if bv then pcall(function() bv:Destroy() end) end
+					bv = Instance.new("BodyVelocity")
+					bv.Name = "TenebresAttenteVel"
+					bv.MaxForce = Vector3.new(1e9, 1e9, 1e9)
+					bv.P = 1e5
+					bv.Velocity = Vector3.zero
+					bv.Parent = r
+					farmCfg.hoverBV = bv
+				end
+				if not (bg and bg.Parent == r) then
+					if bg then pcall(function() bg:Destroy() end) end
+					bg = Instance.new("BodyGyro")
+					bg.Name = "TenebresAttenteGyro"
+					bg.MaxTorque = Vector3.new(1e9, 1e9, 1e9)
+					bg.P = 1e5
+					bg.D = 1e3
+					bg.Parent = r
+					farmCfg.hoverBG = bg
+				end
+				-- Aucune animation de chute : on fige les animations (pose neutre, droite) pendant l'attente.
+				if t >= (farmCfg.prochaineFigeAttente or 0) then
+					farmCfg.prochaineFigeAttente = t + 0.1
+					farmCfg.animFigee = true
+					figerAnimations(r.Parent, h)
+					-- Noclip actif pendant l'attente
+					if not flyControl.noclipOn then
+						noclipParFarm = true
+						farmCfg.noclipAttente = true
+						flyControl.activerNoclip(true, true)
 					end
 				end
-				farmCfg.hoverPos = base + Vector3.new(0, farmCfg.hauteurAttente, 0)
-					+ droite * (demiLargeur + farmCfg.decalageDroite)
-				farmCfg.attenteDebut = t
-				referenceY = sol.Y
-			end
-			local hp = farmCfg.hoverPos
-			local bv, bg = farmCfg.hoverBV, farmCfg.hoverBG
-			if not (bv and bv.Parent == r) then
-				if bv then pcall(function() bv:Destroy() end) end
-				bv = Instance.new("BodyVelocity")
-				bv.Name = "TenebresAttenteVel"
-				bv.MaxForce = Vector3.new(1e9, 1e9, 1e9)
-				bv.P = 1e5
+				local regard = Vector3.new(r.CFrame.LookVector.X, 0, r.CFrame.LookVector.Z)
+				if regard.Magnitude < 0.05 then regard = Vector3.new(0, 0, -1) end
+				local droit = CFrame.lookAt(hp, hp + regard.Unit)
 				bv.Velocity = Vector3.zero
-				bv.Parent = r
-				farmCfg.hoverBV = bv
-			end
-			if not (bg and bg.Parent == r) then
-				if bg then pcall(function() bg:Destroy() end) end
-				bg = Instance.new("BodyGyro")
-				bg.Name = "TenebresAttenteGyro"
-				bg.MaxTorque = Vector3.new(1e9, 1e9, 1e9)
-				bg.P = 1e5
-				bg.D = 1e3
-				bg.Parent = r
-				farmCfg.hoverBG = bg
-			end
-			-- Aucune animation de chute : on fige les animations (pose neutre, droite) pendant l'attente.
-			if t >= (farmCfg.prochaineFigeAttente or 0) then
-				farmCfg.prochaineFigeAttente = t + 0.1
-				farmCfg.animFigee = true
-				figerAnimations(r.Parent, h)
-				-- Noclip actif pendant l'attente
-				if not flyControl.noclipOn then
-					noclipParFarm = true
-					farmCfg.noclipAttente = true
-					flyControl.activerNoclip(true, true)
+				bg.CFrame = droit
+				if (r.Position - hp).Magnitude > 3 then
+					pcall(function()
+						r.AssemblyLinearVelocity = Vector3.zero
+						r.AssemblyAngularVelocity = Vector3.zero
+						r.CFrame = droit
+					end)
 				end
-			end
-			local regard = Vector3.new(r.CFrame.LookVector.X, 0, r.CFrame.LookVector.Z)
-			if regard.Magnitude < 0.05 then regard = Vector3.new(0, 0, -1) end
-			local droit = CFrame.lookAt(hp, hp + regard.Unit)
-			bv.Velocity = Vector3.zero
-			bg.CFrame = droit
-			if (r.Position - hp).Magnitude > 3 then
-				pcall(function()
-					r.AssemblyLinearVelocity = Vector3.zero
-					r.AssemblyAngularVelocity = Vector3.zero
-					r.CFrame = droit
-				end)
+			else
+				-- Invisible désactivé : pas d'attente en l'air, TP direct dès que la première pièce existe.
+				farmCfg.hoverSol, farmCfg.sansSol = r.Position, true
+				referenceY = r.Position.Y
 			end
 			local premiere = nil
 			if restantes > 0 then
@@ -7507,7 +7531,7 @@ local function pas(dt)
 				notif("Collecte lancée", VERT_ON)
 			else
 				-- Il reste en l'air tant qu'aucune pièce n'est détectée.
-				etatTexte = "Vol d'attente : en attente de la première pièce"
+				etatTexte = "En attente de la première pièce"
 				return
 			end
 		end
@@ -7939,7 +7963,7 @@ interAuto = interrupteurVert("Activer l'auto farm", "La nuit travaille pour toi,
 	if v then demarrerFarm() else arreterFarm() end
 end)
 flyControl.inters.autoFarm = interAuto
-curseurVert("Vitesse", "Le rythme de ta moisson, en studs par seconde", 0, 30, farmCfg.vitesse, function(v) farmCfg.vitesse = v end)
+curseurVert("Vitesse", "Le rythme de ta moisson, en studs par seconde", 0, 20, farmCfg.vitesse, function(v) farmCfg.vitesse = v end)
 section(pageAF, "2. Quand ton sac est plein")
 interrupteurVert("Reset quand le sac est plein", "Sac plein ? Une renaissance et ça repart", farmCfg.resetPlein, function(v) farmCfg.resetPlein = v end)
 interrupteurVert("Fling le murder à la fin", "Sac plein ou map vide : expédie le murder", farmCfg.flingFin, function(v) farmCfg.flingFin = v end)
@@ -8243,7 +8267,7 @@ majHistoriqueNotifications = function()
     texteHistorique.Text = #lignes > 0 and table.concat(lignes, "\n") or "Aucune notification récente."
 end
 carteBouton(pages["Système"], "Tester une notification", "Envoie un écho au centre de notifications", "Tester", COL.VIOLET, function()
-    if notifierInterface then notifierInterface("Notification de test NOVA", COL.ORCHIDEE, "test_" .. tostring(os.clock())) end
+    if notifierInterface then notifierInterface("Notification de test ZENITH HUB", COL.ORCHIDEE, "test_" .. tostring(os.clock())) end
 end)
 carteBouton(pages["Système"], "Effacer l'historique", "Page blanche pour tes notifications", "Effacer", COL.GRIS, function()
     table.clear(historiqueNotifications)
@@ -9020,8 +9044,8 @@ installerGun()
 fpsLabel.Visible = false
 hudInfos.Visible = false
 flyControl.touchesRaccourcis = {}
-section(pages["Paramètres"], "Touche du menu")
-carteTouche(pages["Paramètres"], "Réduire / agrandir", "Ton menu au bout du doigt (Échap annule)",
+section(pages["Paramètres"], "Raccourcis clavier")
+carteTouche(pages["Paramètres"], "Réduire / agrandir", "Ouvre ou réduit le menu (Échap annule)",
 	function() return TOUCHE_REDUIRE or Enum.KeyCode.P end,
 	function(code)
 		if not code then return end
@@ -9077,9 +9101,8 @@ do
 		if code == TOUCHE_REDUIRE then code = nil end
 		flyControl.touchesRaccourcis[def.cle] = code
 	end
-	section(pages["Paramètres"], "Touches rapides")
 	for _, def in ipairs(flyControl.defsRaccourcis) do
-		carteTouche(pages["Paramètres"], def.nom, "Un réflexe, une touche (Retour = aucune)",
+		carteTouche(pages["Paramètres"], def.nom, "Touche rapide (Retour = aucune)",
 			function() return flyControl.touchesRaccourcis[def.cle] end,
 			function(code)
 				if code ~= nil then
@@ -9103,7 +9126,7 @@ do
 			"toucheRaccourci_" .. def.cle, true)
 	end
 end
-section(pages["Paramètres"], "Sauvegarde")
+section(pages["Paramètres"], "Sauvegarde et fermeture")
 carteBouton(pages["Paramètres"], "Sauvegarder les réglages", "Grave ton style pour la prochaine fois", "Sauver", COL.VIOLET, function()
     local cfg = {
         version = 2,
@@ -9132,7 +9155,6 @@ carteBouton(pages["Paramètres"], "Sauvegarder les réglages", "Grave ton style 
         if notifierInterface then notifierInterface("Échec de sauvegarde", COL.ORANGE, "config_save_error") end
     end
 end)
-section(pages["Paramètres"], "Fermeture du script")
 do
 local function fermerScript()
     if fermee then return end
@@ -9239,7 +9261,7 @@ local function fermerScript()
         environnementGlobal.__TENEBRES_FERMER = nil
     end
 end
-carteBouton(pages["Paramètres"], "Fermer le script", "Éteins NOVA jusqu'à la prochaine fois", "Fermer", COL.ROUGE, function()
+carteBouton(pages["Paramètres"], "Fermer le script", "Éteins ZENITH HUB jusqu'à la prochaine fois", "Fermer", COL.GRIS, function()
     fermerScript()
 end)
 pcall(function()
@@ -9254,39 +9276,26 @@ end
             if o:IsA("GuiObject") then elements[#elements + 1] = o end
         end
         table.sort(elements, function(a, b) return a.LayoutOrder < b.LayoutOrder end)
-        local suite = {}
+        -- dans chaque bloc : les cartes en deux colonnes d'abord, les curseurs ensuite
+        local demis, curseurs, ordres = {}, {}, {}
         local function ranger()
-            if #suite == 0 then return end
-            local ordresLibres, hauteurs, groupes = {}, {}, {}
-            for _, c in ipairs(suite) do
-                ordresLibres[#ordresLibres + 1] = c.LayoutOrder
-                local h = c.Size.Y.Offset
-                if not groupes[h] then
-                    groupes[h] = {}
-                    hauteurs[#hauteurs + 1] = h
-                end
-                table.insert(groupes[h], c)
+            if #demis % 2 == 1 then
+                demis[#demis].Size = UDim2.new(1, 0, 0, demis[#demis].Size.Y.Offset)
             end
-            -- les paires d'abord, les cartes seules ensuite (en pleine largeur)
-            local paires, seules = {}, {}
-            for _, h in ipairs(hauteurs) do
-                local g = groupes[h]
-                for i = 1, #g - 1, 2 do
-                    paires[#paires + 1] = g[i]
-                    paires[#paires + 1] = g[i + 1]
-                end
-                if #g % 2 == 1 then
-                    local c = g[#g]
-                    c.Size = UDim2.new(1, 0, 0, h)
-                    seules[#seules + 1] = c
-                end
-            end
-            for _, c in ipairs(seules) do paires[#paires + 1] = c end
-            for i, c in ipairs(paires) do c.LayoutOrder = ordresLibres[i] end
-            suite = {}
+            for _, c in ipairs(curseurs) do demis[#demis + 1] = c end
+            for i, c in ipairs(demis) do c.LayoutOrder = ordres[i] end
+            demis, curseurs, ordres = {}, {}, {}
         end
         for _, o in ipairs(elements) do
-            if o.Size.X.Scale == 0.5 then suite[#suite + 1] = o else ranger() end
+            if o.Size.X.Scale == 0.5 then
+                demis[#demis + 1] = o
+                ordres[#ordres + 1] = o.LayoutOrder
+            elseif o.Name == "Curseur" then
+                curseurs[#curseurs + 1] = o
+                ordres[#ordres + 1] = o.LayoutOrder
+            else
+                ranger()
+            end
         end
         ranger()
     end
@@ -9585,7 +9594,7 @@ end)
 		}, embleme))
 		local lettre = label(embleme, {
 			Size = UDim2.fromScale(1, 1),
-			Text = "N",
+			Text = "Z",
 			Font = Enum.Font.GothamBlack,
 			TextSize = 52,
 			TextColor3 = Color3.fromRGB(77, 227, 255),
@@ -9613,7 +9622,7 @@ end)
 			AnchorPoint = Vector2.new(0.5, 0),
 			Position = UDim2.new(0.5, 0, 0, 205),
 			Size = UDim2.new(1, -24, 0, 44),
-			Text = "NOVA",
+			Text = "ZENITH HUB",
 			Font = Enum.Font.GothamBlack,
 			TextSize = 31,
 			TextColor3 = BLANC,
@@ -9771,7 +9780,7 @@ end)
 			{0.39, "SYNCHRONISATION", "Activation des composants du menu"},
 			{0.64, "SYSTÈME VISUEL", "Préparation des affichages et des chams"},
 			{0.86, "CALIBRAGE FINAL", "Dernières vérifications de l'interface"},
-			{1.00, "ACCÈS AUTORISÉ", "Bienvenue dans NOVA"},
+			{1.00, "ACCÈS AUTORISÉ", "Bienvenue dans ZENITH HUB"},
 		}
 		local precedent = 0
 		for _, etape in ipairs(etapes) do
